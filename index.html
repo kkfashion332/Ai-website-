@@ -35,6 +35,7 @@
       --toggle: #F2ECE2;
       --danger: #e26d6d;
       --success: #79c99e;
+      --warn: #f3b562;
       --f-serif: "Newsreader", Georgia, serif;
       --f-mono: "DM Mono", ui-monospace, monospace;
       --f-cond: "Oswald", "Arial Narrow", sans-serif;
@@ -71,6 +72,7 @@
       outline: none;
       width: 100%;
     }
+    textarea { resize: vertical; min-height: 78px; }
     input:focus, select:focus, textarea:focus { border-color: var(--chip-on); }
     select option { background: var(--page); color: var(--ink); }
 
@@ -98,6 +100,8 @@
       letter-spacing: -0.01em;
       margin-right: calc(36 * var(--u));
       white-space: nowrap;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
     .nav-links {
       display: flex;
@@ -585,6 +589,16 @@
       gap: 6px;
     }
     .btn-outline:hover { border-color: var(--ink); }
+    .btn-danger {
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-family: var(--f-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 8px 12px;
+      text-transform: uppercase;
+    }
+    .btn-danger:hover { background: rgba(226,109,109,0.12); }
     .buy-row .btn-primary { flex: 1; min-width: 180px; }
 
     .accordions { margin-top: max(24px, calc(36 * var(--w))); border-top: 1px solid var(--ink-35); }
@@ -656,7 +670,7 @@
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(31, 29, 36, 0.85);
+      background: rgba(31, 29, 36, 0.88);
       color: var(--chip-on);
       font-family: var(--f-mono);
       font-size: 9px;
@@ -695,7 +709,7 @@
       color: var(--chip-on);
     }
 
-    /* INNER CONTAINER FOR HOME, SHOP, CHECKOUT, ORDERS, PROFILE */
+    /* INNER CONTAINER */
     .container {
       max-width: 1220px;
       margin: 0 auto;
@@ -770,7 +784,7 @@
     }
     .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    /* CHECKOUT STEPS & CARDS */
+    /* CHECKOUT STEPS & PANELS */
     .steps {
       display: flex;
       gap: 10px;
@@ -918,8 +932,8 @@
     }
     .track-step.done { border-top-color: var(--chip-on); color: var(--ink); }
 
-    /* PROFILE TABS */
-    .profile-tabs {
+    /* PROFILE & ADMIN TABS */
+    .tab-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -947,6 +961,85 @@
       background-color: #18151d;
       background-repeat: no-repeat;
       border: 2px solid var(--mat);
+    }
+
+    /* ADMIN PANEL */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .admin-stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--ink-15);
+      padding: 18px;
+    }
+    .admin-stat .lbl {
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      color: var(--ink-60);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .admin-stat .val {
+      font-family: var(--f-cond);
+      font-size: 32px;
+      color: var(--chip-on);
+      margin-top: 4px;
+    }
+    .storage-bar-bg {
+      height: 10px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+    .storage-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .admin-prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .admin-prod-card {
+      border: 1px solid var(--ink-15);
+      background: rgba(255,255,255,0.025);
+      padding: 14px;
+      display: flex;
+      gap: 14px;
+    }
+    .admin-thumb-preview {
+      width: 140px;
+      aspect-ratio: 3 / 4;
+      background: #17141c;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      border: 3px solid var(--mat);
+      margin-top: 8px;
+      display: grid;
+      place-items: center;
+      font-family: var(--f-mono);
+      font-size: 10px;
+      color: var(--ink-60);
+      text-align: center;
+    }
+    .source-pill {
+      display: inline-block;
+      font-family: var(--f-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      padding: 2px 6px;
+      border: 1px solid var(--ink-35);
+      color: var(--chip-on);
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
 
     /* BAG DRAWER */
@@ -1089,10 +1182,13 @@
       pointer-events: none;
       transition: all 0.25s;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* MOBILE BOTTOM NAV */
+    /* MOBILE BOTTOM BAR */
     .mobile-bar {
       display: none;
       position: fixed;
@@ -1162,6 +1258,7 @@
       .p-right { padding-right: 0; }
       .home-hero, .two-col, .form-grid { grid-template-columns: 1fr; }
       .grid-cards { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
+      .admin-prod-grid { grid-template-columns: 1fr; }
       .container { padding: 72px 16px 86px; }
       .card-row { flex-wrap: nowrap; overflow-x: auto; gap: 16px; scroll-snap-type: x mandatory; padding-bottom: 10px; }
       .card-row .p-card { flex: 0 0 150px; scroll-snap-align: start; }
@@ -1199,7 +1296,8 @@
 
   <!-- TOP NAVIGATION -->
   <header class="nav" id="topNav">
-    <button class="nav-logo" onclick="app.openView('gallery')">Lanterns</button>
+    <!-- 3 fast taps/clicks on "Lanterns" opens the hidden Admin Panel -->
+    <button class="nav-logo" id="brandLogoBtn" onclick="app.handleLogoTap()">Lanterns</button>
     <nav class="nav-links" id="desktopLinks">
       <button data-nav="gallery" class="active" onclick="app.openView('gallery')">3D Hall</button>
       <button data-nav="home" onclick="app.openView('home')">Home</button>
@@ -1276,16 +1374,16 @@
           <div style="font-family:var(--f-mono);font-size:11px;letter-spacing:0.14em;color:var(--chip-on);">3D GALLERY × CURATED STORE</div>
           <h2>Lanterns — Haunted Hall &amp; Boutique</h2>
           <p style="color:var(--ink-60);line-height:1.6;margin-bottom:22px;">
-            Walk through our candle-lit 3D corridor featuring all 9 original Victorian Haunted Hall archival art prints alongside our newly added apparel, ethnic couture, and portrait editions.
+            Walk through our candle-lit 3D corridor featuring all 9 original Victorian Haunted Hall archival art prints alongside apparel, ethnic couture, and portrait editions.
           </p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">
             <button class="btn-primary" onclick="app.openView('gallery')">ENTER 3D HALL</button>
-            <button class="btn-gold" onclick="app.openView('list')">BROWSE ALL 17 ITEMS</button>
-            <button class="btn-outline" onclick="app.openProfileTab('photos')">UPLOAD MY PRODUCT PHOTOS</button>
+            <button class="btn-gold" id="homeBrowseBtn" onclick="app.openView('list')">BROWSE ALL ITEMS</button>
+            <button class="btn-outline" onclick="app.openProfileTab('photos')">MANAGE PHOTOS</button>
           </div>
         </div>
         <div class="home-stats">
-          <div class="stat-box"><strong>17</strong><span>CURATED ITEMS</span></div>
+          <div class="stat-box"><strong id="homeTotalCount">17</strong><span>CURATED ITEMS</span></div>
           <div class="stat-box"><strong>3D</strong><span>WALKABLE HALL</span></div>
           <div class="stat-box"><strong>PIN</strong><span>AUTO ADDRESS</span></div>
         </div>
@@ -1305,7 +1403,7 @@
       <div class="filter-bar">
         <div>
           <h1 class="page-h1">HAUNTED HALL — ALL PRINTS &amp; PRODUCTS</h1>
-          <p class="page-sub">All 9 original Haunted Hall art prints + 8 newly added products. Click any piece to view details.</p>
+          <p class="page-sub" id="listPageSub">Original prints + added boutique products. Click any piece to view details.</p>
         </div>
         <div style="display:flex;gap:10px;align-items:center;">
           <button class="btn-outline" onclick="app.openSearch()">SEARCH</button>
@@ -1359,7 +1457,7 @@
             <button class="acc-head" onclick="app.toggleAcc(this)">
               <span>Material, Paper &amp; Sizes</span><span class="acc-plus">+</span>
             </button>
-            <div class="acc-body"><p>Art Paper is a smooth 200 gsm matte stock. Fine Art Paper is a 310 gsm cotton rag with a soft texture. Apparel &amp; boutique pieces use premium breathable cotton-blend fabrics.</p></div>
+            <div class="acc-body"><p>Art Paper is a smooth 200 gsm matte stock. Fine Art Paper is a 310 gsm cotton rag with a soft texture. Apparel &amp; boutique pieces use breathable cotton-blend fabrics.</p></div>
           </div>
           <div class="acc-item">
             <button class="acc-head" onclick="app.toggleAcc(this)">
@@ -1600,7 +1698,7 @@
       <h1 class="page-h1">Your Profile</h1>
       <p class="page-sub">Manage your account, saved PIN-code addresses, wishlist, and custom product photos.</p>
 
-      <div class="profile-tabs" id="profileTabs">
+      <div class="tab-row" id="profileTabs">
         <button class="chip on" data-ptab="account" onclick="app.openProfileTab('account')">Account Details</button>
         <button class="chip" data-ptab="addresses" onclick="app.openProfileTab('addresses')">Saved Addresses</button>
         <button class="chip" data-ptab="wishlist" onclick="app.openProfileTab('wishlist')">Wishlist</button>
@@ -1663,11 +1761,185 @@
 
       <!-- TAB: PRODUCT PHOTO MANAGER -->
       <div id="ptab-photos" class="panel" style="display:none;">
-        <h3>Manage Product Photos (Updates 3D Gallery + Store Live)</h3>
+        <h3>Manage Product Photos (Compressed Local Storage + 3D Live)</h3>
         <p style="color:var(--ink-60);font-size:14px;margin-bottom:18px;">
-          Upload apni local photo ya direct ImgBB image URL paste karo — ye turant 3D Haunted Hall ki walls aur store cards par live update ho jayegi (saved in browser storage).
+          Local image upload karo (auto-compressed to save localStorage space) ya direct ImgBB URL paste karo. Tip: Naya product add karne ke liye top-left <strong>Lanterns</strong> logo par 3 baar tap karo.
         </p>
         <div class="photo-mgr-grid" id="photoMgrGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIDDEN ADMIN PANEL (3-TAP ON "LANTERNS" LOGO) -->
+  <section class="view-page" id="adminPage">
+    <div class="container">
+      <div class="filter-bar">
+        <div>
+          <div style="font-family:var(--f-mono);font-size:11px;color:var(--chip-on);letter-spacing:0.14em;margin-bottom:4px;">SECRET ACCESS · 3-TAP UNLOCKED</div>
+          <h1 class="page-h1">Lanterns Admin Panel</h1>
+          <p class="page-sub" style="margin-bottom:0;">Add/edit products, upload compressed localStorage images, manage orders, and sync 3D Haunted Hall live.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-gold" onclick="app.openAdminTab('add')">+ ADD PRODUCT</button>
+          <button class="btn-outline" onclick="app.openView('gallery')">EXIT TO 3D HALL</button>
+        </div>
+      </div>
+
+      <div class="tab-row" id="adminTabs" style="margin-top:20px;">
+        <button class="chip on" data-atab="dashboard" onclick="app.openAdminTab('dashboard')">Dashboard</button>
+        <button class="chip" data-atab="add" onclick="app.openAdminTab('add')">+ Add / Edit Product</button>
+        <button class="chip" data-atab="products" onclick="app.openAdminTab('products')">All Products</button>
+        <button class="chip" data-atab="orders" onclick="app.openAdminTab('orders')">Orders Manager</button>
+        <button class="chip" data-atab="backup" onclick="app.openAdminTab('backup')">Backup &amp; Storage</button>
+      </div>
+
+      <!-- ADMIN TAB 1: DASHBOARD -->
+      <div id="atab-dashboard">
+        <div class="admin-stats" id="adminStatsGrid"></div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Local Storage Usage</h3>
+            <div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;">
+              <span id="admStorageText">0 KB / 5,120 KB</span>
+              <span id="admStoragePct">0%</span>
+            </div>
+            <div class="storage-bar-bg">
+              <div class="storage-bar-fill" id="admStorageFill"></div>
+            </div>
+            <p style="font-size:13px;color:var(--ink-60);line-height:1.5;margin-top:10px;">
+              Uploaded photos automatically resize to max 640px JPEG (72% quality) so roughly 25–40 images usually fit comfortably inside browser <code>localStorage</code>. For larger catalogs, paste ImgBB URLs directly.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+              <button class="btn-primary" onclick="app.openAdminTab('add')">+ ADD NEW PRODUCT</button>
+              <button class="btn-outline" onclick="app.openAdminTab('products')">MANAGE CATALOG</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Recent Orders</h3>
+            <div id="admRecentOrders" style="font-size:13.5px;color:var(--ink-60);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: ADD / EDIT PRODUCT -->
+      <div id="atab-add" class="panel" style="display:none;max-width:860px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <h3 id="admFormHeading" style="margin-bottom:0;">Add New Product</h3>
+          <button type="button" class="btn-outline" id="admCancelEditBtn" style="display:none;" onclick="app.resetAdminForm()">CANCEL EDIT</button>
+        </div>
+
+        <form id="admProductForm" onsubmit="app.saveAdminProduct(event)">
+          <input type="hidden" id="admEditId" value="" />
+          <div class="form-grid">
+            <div class="field">
+              <label>Product Title *</label>
+              <input required id="admTitle" placeholder="e.g. Royal Black Kurta" />
+            </div>
+            <div class="field">
+              <label>Artist / Brand *</label>
+              <input required id="admArtist" placeholder="e.g. Lanterns Menswear" value="Lanterns Studio" />
+            </div>
+            <div class="field">
+              <label>Category *</label>
+              <input required id="admCategory" list="admCategoryList" placeholder="Select or type category" />
+              <datalist id="admCategoryList"></datalist>
+            </div>
+            <div class="field">
+              <label>Product Type *</label>
+              <select id="admKind">
+                <option value="apparel">Apparel (S/M/L/XL/XXL + Fabric + Fit)</option>
+                <option value="print">Art Print (Paper + Size + Frame + Signature)</option>
+                <option value="edition">Study / Special Edition</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Price (₹ INR) *</label>
+              <input required id="admPriceInr" type="number" min="1" placeholder="e.g. 899" oninput="app.syncUsdFromInr(this.value)" />
+            </div>
+            <div class="field">
+              <label>Price ($ USD) *</label>
+              <input required id="admPriceUsd" type="number" min="1" step="0.01" placeholder="e.g. 11" />
+            </div>
+            <div class="field">
+              <label>Year</label>
+              <input id="admYear" type="number" value="2026" />
+            </div>
+            <div class="field">
+              <label>Card Badge Tag (Optional)</label>
+              <input id="admTag" placeholder="e.g. NEW / HOT / LIMITED" />
+            </div>
+            <div class="field full">
+              <label>Description *</label>
+              <textarea required id="admDesc" placeholder="Product fabric, finish, print details, sizing notes..."></textarea>
+            </div>
+
+            <!-- IMAGE UPLOAD / URL -->
+            <div class="field">
+              <label>Upload Photo (Auto-Compressed to localStorage)</label>
+              <input type="file" id="admPhotoFile" accept="image/*" onchange="app.previewAdminImage(this)" />
+              <div class="pin-status" id="admCompressInfo">Max 640px JPEG compression applied automatically.</div>
+            </div>
+            <div class="field">
+              <label>Or Paste Direct Image URL (ImgBB / HTTPS)</label>
+              <input id="admPhotoUrl" placeholder="https://i.ibb.co/..." oninput="app.previewAdminUrl(this.value)" />
+              <div class="pin-status">Leave empty to use uploaded photo or auto-generated card artwork.</div>
+            </div>
+
+            <div class="field full">
+              <label>Live Preview</label>
+              <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+                <div class="admin-thumb-preview" id="admThumbPreview">No image chosen</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <button type="button" class="btn-outline" onclick="app.clearAdminImage()">CLEAR IMAGE</button>
+                  <button type="button" class="btn-danger" id="admRevertBuiltInBtn" style="display:none;" onclick="app.revertBuiltInEdit()">REVERT TO DEFAULT</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="submit" class="btn-gold" id="admSaveBtn">SAVE PRODUCT &amp; SYNC 3D HALL</button>
+            <button type="button" class="btn-outline" onclick="app.resetAdminForm()">RESET FORM</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ADMIN TAB 3: ALL PRODUCTS -->
+      <div id="atab-products" class="panel" style="display:none;">
+        <div class="filter-bar">
+          <h3 style="margin-bottom:0;">Manage All Products</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <input id="admProdSearch" placeholder="Search title/category..." style="width:220px;padding:8px 10px;" oninput="app.renderAdminProducts()" />
+            <button class="btn-outline" id="admRestoreHiddenBtn" style="display:none;" onclick="app.restoreHiddenBuiltIns()">RESTORE HIDDEN</button>
+          </div>
+        </div>
+        <div class="admin-prod-grid" id="admProdGrid"></div>
+      </div>
+
+      <!-- ADMIN TAB 4: ORDERS MANAGER -->
+      <div id="atab-orders" class="panel" style="display:none;">
+        <h3>Orders Manager (Live Tracking Sync)</h3>
+        <p style="color:var(--ink-60);font-size:13.5px;margin-bottom:16px;">Status change karte hi customer ke Orders page ka tracking bar turant update ho jata hai.</p>
+        <div id="admOrdersList"></div>
+      </div>
+
+      <!-- ADMIN TAB 5: BACKUP & STORAGE -->
+      <div id="atab-backup" class="panel" style="display:none;max-width:720px;">
+        <h3>Backup, Restore &amp; Storage Maintenance</h3>
+        <p style="color:var(--ink-60);font-size:14px;line-height:1.6;margin-bottom:18px;">
+          Apne saare products, custom uploaded images, orders, addresses aur wishlist ka JSON backup download karke safe rakh sakte ho.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px;">
+          <button class="btn-gold" onclick="app.exportBackup()">DOWNLOAD JSON BACKUP</button>
+          <label class="btn-outline" style="cursor:pointer;">
+            IMPORT JSON BACKUP
+            <input type="file" accept="application/json" style="display:none;" onchange="app.importBackup(this)" />
+          </label>
+        </div>
+        <div style="border-top:1px solid var(--ink-15);padding-top:18px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn-danger" onclick="app.clearAllCustomPhotos()">CLEAR ALL LOCAL PHOTOS</button>
+          <button class="btn-danger" onclick="app.factoryResetStore()">FACTORY RESET ENTIRE STORE</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1718,7 +1990,7 @@
     import * as THREE from 'three';
 
     /* =========================================================================
-       1. CONFIGURATION: ASSETS, PIN CODE API & PRODUCT CATALOG (9 OLD + 8 NEW)
+       1. CONFIGURATION: ASSETS, PIN CODE API & BASE CATALOG (9 OLD + 8 NEW)
        ========================================================================= */
     const SHEET_W = 1744;
     const SHEET_H = 2336;
@@ -1727,11 +1999,9 @@
     const SHEET_COLS = [[0, 576], [588, 1159], [1169, 1743]];
     const SHEET_ROWS = [[0, 767], [778, 1536], [1546, 2335]];
 
-    // Official India Post PIN Code API (Free, CORS-enabled, no key needed)
-    // Optional: Agar koi custom RapidAPI / Paid PIN API key use karni ho to yahan set kar sakte ho
     const PIN_API_CONFIG = {
       primaryEndpoint: 'https://api.postalpincode.in/pincode/',
-      apiKey: '', // Optional custom API key header agar custom API use karo
+      apiKey: '', // Optional custom API key header if switching to a keyed provider
       fallbackDB: {
         '323613': { city: 'Bundi', state: 'Rajasthan', areas: ['Indergarh S.O', 'Sumerganj Mandi', 'Kamleshwar'] },
         '324001': { city: 'Kota', state: 'Rajasthan', areas: ['Kota H.O', 'Nayapura', 'Station Road'] },
@@ -1745,28 +2015,33 @@
 
     const PRINT_SUFFIX = ', painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish.';
 
-    const PRODUCTS = [
-      // --- ORIGINAL 9 HAUNTED HALL ART PRINTS (FROM SPRITE SHEET) ---
-      { id: 0, sheetIdx: 0, kind: 'print', category: 'Haunted Hall Prints', title: 'Lantern Ghost', artist: 'Edmund Greyle', year: 2024, priceUsd: 60, priceInr: 4999, desc: 'A little sheet ghost in a lace collar carrying a lantern' + PRINT_SUFFIX },
-      { id: 1, sheetIdx: 1, kind: 'print', category: 'Haunted Hall Prints', title: 'Lady in Lilac', artist: 'Agatha Thorne', year: 2024, priceUsd: 65, priceInr: 5399, desc: 'A gentle ghost lady in a high-necked Victorian gown' + PRINT_SUFFIX },
-      { id: 2, sheetIdx: 2, kind: 'print', category: 'Haunted Hall Prints', title: 'The Swing', artist: 'Percy Wick', year: 2023, priceUsd: 55, priceInr: 4599, desc: 'A sheet ghost on a garden swing among the roses' + PRINT_SUFFIX },
-      { id: 3, sheetIdx: 3, kind: 'print', category: 'Haunted Hall Prints', title: 'Mirror Guest', artist: 'Hester Vane', year: 2024, priceUsd: 60, priceInr: 4999, desc: 'A shy ghost peeking out of a gilded oval mirror' + PRINT_SUFFIX },
-      { id: 4, sheetIdx: 4, kind: 'print', category: 'Haunted Hall Prints', title: 'Night Tea', artist: 'Ottoline Marsh', year: 2023, priceUsd: 55, priceInr: 4599, desc: 'A ghost taking tea by candlelight' + PRINT_SUFFIX },
-      { id: 5, sheetIdx: 5, kind: 'print', category: 'Haunted Hall Prints', title: 'The Stairs', artist: 'Silas Gloam', year: 2024, priceUsd: 60, priceInr: 4999, desc: 'Lantern-lit stairs with a tiny ghost at the top' + PRINT_SUFFIX },
-      { id: 6, sheetIdx: 6, kind: 'print', category: 'Haunted Hall Prints', title: 'Moon Visitor', artist: 'Beatrix Hollow', year: 2022, priceUsd: 55, priceInr: 4599, desc: 'A ghost visitor resting by a moonlit window' + PRINT_SUFFIX },
-      { id: 7, sheetIdx: 7, kind: 'print', category: 'Haunted Hall Prints', title: 'Candle Hour', artist: 'Ambrose Pell', year: 2024, priceUsd: 60, priceInr: 4999, desc: 'A candle-lit hallway and a small ghost holding a candle' + PRINT_SUFFIX },
-      { id: 8, sheetIdx: 8, kind: 'print', category: 'Haunted Hall Prints', title: 'Last Waltz', artist: 'Clementine Ash', year: 2023, priceUsd: 65, priceInr: 5399, desc: 'Two ghosts waltzing beneath a chandelier' + PRINT_SUFFIX },
+    const BASE_PRODUCTS = [
+      // --- ORIGINAL 9 HAUNTED HALL ART PRINTS ---
+      { id: 0, sheetIdx: 0, kind: 'print', category: 'Haunted Hall Prints', title: 'Lantern Ghost', artist: 'Edmund Greyle', year: 2024, priceUsd: 60, priceInr: 4999, tag: '', desc: 'A little sheet ghost in a lace collar carrying a lantern' + PRINT_SUFFIX },
+      { id: 1, sheetIdx: 1, kind: 'print', category: 'Haunted Hall Prints', title: 'Lady in Lilac', artist: 'Agatha Thorne', year: 2024, priceUsd: 65, priceInr: 5399, tag: '', desc: 'A gentle ghost lady in a high-necked Victorian gown' + PRINT_SUFFIX },
+      { id: 2, sheetIdx: 2, kind: 'print', category: 'Haunted Hall Prints', title: 'The Swing', artist: 'Percy Wick', year: 2023, priceUsd: 55, priceInr: 4599, tag: '', desc: 'A sheet ghost on a garden swing among the roses' + PRINT_SUFFIX },
+      { id: 3, sheetIdx: 3, kind: 'print', category: 'Haunted Hall Prints', title: 'Mirror Guest', artist: 'Hester Vane', year: 2024, priceUsd: 60, priceInr: 4999, tag: '', desc: 'A shy ghost peeking out of a gilded oval mirror' + PRINT_SUFFIX },
+      { id: 4, sheetIdx: 4, kind: 'print', category: 'Haunted Hall Prints', title: 'Night Tea', artist: 'Ottoline Marsh', year: 2023, priceUsd: 55, priceInr: 4599, tag: '', desc: 'A ghost taking tea by candlelight' + PRINT_SUFFIX },
+      { id: 5, sheetIdx: 5, kind: 'print', category: 'Haunted Hall Prints', title: 'The Stairs', artist: 'Silas Gloam', year: 2024, priceUsd: 60, priceInr: 4999, tag: '', desc: 'Lantern-lit stairs with a tiny ghost at the top' + PRINT_SUFFIX },
+      { id: 6, sheetIdx: 6, kind: 'print', category: 'Haunted Hall Prints', title: 'Moon Visitor', artist: 'Beatrix Hollow', year: 2022, priceUsd: 55, priceInr: 4599, tag: '', desc: 'A ghost visitor resting by a moonlit window' + PRINT_SUFFIX },
+      { id: 7, sheetIdx: 7, kind: 'print', category: 'Haunted Hall Prints', title: 'Candle Hour', artist: 'Ambrose Pell', year: 2024, priceUsd: 60, priceInr: 4999, tag: '', desc: 'A candle-lit hallway and a small ghost holding a candle' + PRINT_SUFFIX },
+      { id: 8, sheetIdx: 8, kind: 'print', category: 'Haunted Hall Prints', title: 'Last Waltz', artist: 'Clementine Ash', year: 2023, priceUsd: 65, priceInr: 5399, tag: '', desc: 'Two ghosts waltzing beneath a chandelier' + PRINT_SUFFIX },
 
-      // --- 8 NEWLY ADDED PRODUCTS (PASTE IMGBB URL IN customUrl OR UPLOAD IN PROFILE > MANAGE PHOTOS) ---
-      { id: 9, sheetIdx: null, kind: 'apparel', category: 'Ethnic Couture', title: 'Emerald Zari Suit Set', artist: 'Lanterns Atelier', year: 2026, priceUsd: 24, priceInr: 1899, customUrl: '', palette: ['#0f3d2e', '#1a5e48', '#d9c27e'], desc: 'Deep emerald embroidered ethnic suit set paired with a floral printed dupatta and silver-gold threadwork.' },
-      { id: 10, sheetIdx: null, kind: 'apparel', category: 'Sports Edition', title: 'Silver Medal Team Jersey', artist: 'Championship Series', year: 2026, priceUsd: 12, priceInr: 899, customUrl: '', palette: ['#1d3566', '#4a77c5', '#e5ebf5'], desc: 'Breathable athletic blue-and-white team jersey crafted for tournament days, squad events, and active comfort.' },
-      { id: 11, sheetIdx: null, kind: 'edition', category: 'Study Editions', title: 'Chemical Kinetics Master Pack', artist: 'Academic Archive', year: 2026, priceUsd: 9, priceInr: 599, customUrl: '', palette: ['#111216', '#23262e', '#f3b562'], desc: 'Complete formula wall chart, high-yield kinetics notes, and reaction rate study sheets printed on matte card.' },
-      { id: 12, sheetIdx: null, kind: 'print', category: 'Portrait Editions', title: 'Heritage Family Portrait I', artist: 'Warm Keepsake Studio', year: 2026, priceUsd: 18, priceInr: 1299, customUrl: '', palette: ['#5a3d3b', '#c97e8c', '#f2ece2'], desc: 'Custom framed portrait keepsake capturing cherished family moments with archival pigment inks and gold matting.' },
-      { id: 13, sheetIdx: null, kind: 'print', category: 'Portrait Editions', title: 'Heritage Family Portrait II', artist: 'Warm Keepsake Studio', year: 2026, priceUsd: 18, priceInr: 1299, customUrl: '', palette: ['#203b39', '#6e4c49', '#e8c48e'], desc: 'Bespoke portrait edition finished on heavy cotton-rag stock, ready for wall display or gifting.' },
-      { id: 14, sheetIdx: null, kind: 'print', category: 'Landscape Prints', title: 'Golden Valley Horizon', artist: 'Rajasthan Lens', year: 2026, priceUsd: 20, priceInr: 1499, customUrl: '', palette: ['#2f4966', '#9e6b46', '#f7d89c'], desc: 'Sunlit canyon lake overlook photograph printed in crisp museum-grade archival tones with warm highlights.' },
-      { id: 15, sheetIdx: null, kind: 'apparel', category: "Men's Fashion", title: 'Crimson & White Ombre Shirt', artist: 'Lanterns Menswear', year: 2026, priceUsd: 14, priceInr: 999, customUrl: '', palette: ['#8b0f21', '#ffffff', '#7a0d1d'], desc: 'Slim-fit full-sleeve men’s cotton shirt with bold crimson-to-white dip-dye ombre gradient.' },
-      { id: 16, sheetIdx: null, kind: 'apparel', category: "Men's Fashion", title: 'Jet Black & White Ombre Shirt', artist: 'Lanterns Menswear', year: 2026, priceUsd: 14, priceInr: 999, customUrl: '', palette: ['#121216', '#5a5a63', '#f4f4f6'], desc: 'Tailored men’s long-sleeve shirt featuring a sharp jet-black fade into crisp ivory white.' }
+      // --- 8 NEWLY ADDED PRODUCTS ---
+      { id: 9, sheetIdx: null, kind: 'apparel', category: 'Ethnic Couture', title: 'Emerald Zari Suit Set', artist: 'Lanterns Atelier', year: 2026, priceUsd: 24, priceInr: 1899, tag: 'NEW', customUrl: '', palette: ['#0f3d2e', '#1a5e48', '#d9c27e'], desc: 'Deep emerald embroidered ethnic suit set paired with a floral printed dupatta and silver-gold threadwork.' },
+      { id: 10, sheetIdx: null, kind: 'apparel', category: 'Sports Edition', title: 'Silver Medal Team Jersey', artist: 'Championship Series', year: 2026, priceUsd: 12, priceInr: 899, tag: 'NEW', customUrl: '', palette: ['#1d3566', '#4a77c5', '#e5ebf5'], desc: 'Breathable athletic blue-and-white team jersey crafted for tournament days, squad events, and active comfort.' },
+      { id: 11, sheetIdx: null, kind: 'edition', category: 'Study Editions', title: 'Chemical Kinetics Master Pack', artist: 'Academic Archive', year: 2026, priceUsd: 9, priceInr: 599, tag: 'NEW', customUrl: '', palette: ['#111216', '#23262e', '#f3b562'], desc: 'Complete formula wall chart, high-yield kinetics notes, and reaction rate study sheets printed on matte card.' },
+      { id: 12, sheetIdx: null, kind: 'print', category: 'Portrait Editions', title: 'Heritage Family Portrait I', artist: 'Warm Keepsake Studio', year: 2026, priceUsd: 18, priceInr: 1299, tag: 'NEW', customUrl: '', palette: ['#5a3d3b', '#c97e8c', '#f2ece2'], desc: 'Custom framed portrait keepsake capturing cherished family moments with archival pigment inks and gold matting.' },
+      { id: 13, sheetIdx: null, kind: 'print', category: 'Portrait Editions', title: 'Heritage Family Portrait II', artist: 'Warm Keepsake Studio', year: 2026, priceUsd: 18, priceInr: 1299, tag: 'NEW', customUrl: '', palette: ['#203b39', '#6e4c49', '#e8c48e'], desc: 'Bespoke portrait edition finished on heavy cotton-rag stock, ready for wall display or gifting.' },
+      { id: 14, sheetIdx: null, kind: 'print', category: 'Landscape Prints', title: 'Golden Valley Horizon', artist: 'Rajasthan Lens', year: 2026, priceUsd: 20, priceInr: 1499, tag: 'NEW', customUrl: '', palette: ['#2f4966', '#9e6b46', '#f7d89c'], desc: 'Sunlit canyon lake overlook photograph printed in crisp museum-grade archival tones with warm highlights.' },
+      { id: 15, sheetIdx: null, kind: 'apparel', category: "Men's Fashion", title: 'Crimson & White Ombre Shirt', artist: 'Lanterns Menswear', year: 2026, priceUsd: 14, priceInr: 999, tag: 'NEW', customUrl: '', palette: ['#8b0f21', '#ffffff', '#7a0d1d'], desc: 'Slim-fit full-sleeve men’s cotton shirt with bold crimson-to-white dip-dye ombre gradient.' },
+      { id: 16, sheetIdx: null, kind: 'apparel', category: "Men's Fashion", title: 'Jet Black & White Ombre Shirt', artist: 'Lanterns Menswear', year: 2026, priceUsd: 14, priceInr: 999, tag: 'NEW', customUrl: '', palette: ['#121216', '#5a5a63', '#f4f4f6'], desc: 'Tailored men’s long-sleeve shirt featuring a sharp jet-black fade into crisp ivory white.' }
     ];
+
+    function escHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function escAttr(str) { return escHtml(str); }
 
     function getSheetCrop(idx) {
       const c = SHEET_COLS[idx % 3];
@@ -1775,7 +2050,7 @@
     }
 
     /* =========================================================================
-       2. PERSISTENT STATE (LOCALSTORAGE)
+       2. PERSISTENT STATE (LOCALSTORAGE + SAFE QUOTA HANDLING)
        ========================================================================= */
     const STORAGE_KEY = 'lanterns_store_v2';
     const defaultState = {
@@ -1799,44 +2074,112 @@
       selectedAddrId: 'addr_demo_1',
       orders: [],
       profile: { name: 'Guest Shopper', email: 'shopper@lanterns.store', phone: '9876543210' },
-      customPhotos: {} // { [productId]: dataUrlOrHttpUrl }
+      customPhotos: {},      // { [productId]: compressedDataUrl | httpsUrl }
+      customProducts: [],    // User-added products via Admin Panel
+      productOverrides: {},  // { [builtInId]: partial overrides }
+      hiddenBuiltIns: []     // Built-in IDs hidden/deleted by Admin
     };
 
     let state = (() => {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return saved ? { ...defaultState, ...saved } : structuredClone(defaultState);
+        if (!saved) return structuredClone(defaultState);
+        return {
+          ...defaultState,
+          ...saved,
+          customPhotos: saved.customPhotos || {},
+          customProducts: Array.isArray(saved.customProducts) ? saved.customProducts : [],
+          productOverrides: saved.productOverrides || {},
+          hiddenBuiltIns: Array.isArray(saved.hiddenBuiltIns) ? saved.hiddenBuiltIns : []
+        };
       } catch {
         return structuredClone(defaultState);
       }
     })();
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (err) {
+        showToast('localStorage full! Clear old photos or use ImgBB URL.');
+        return false;
+      }
+    }
+
+    function getLocalStorageBytes() {
+      let total = 0;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        const v = localStorage.getItem(k) || '';
+        total += (k.length + v.length) * 2;
+      }
+      return total;
+    }
+
+    function getAllProducts() {
+      const builtIns = BASE_PRODUCTS
+        .filter(p => !state.hiddenBuiltIns.includes(p.id))
+        .map(p => ({ ...p, ...(state.productOverrides[p.id] || {}), isBuiltIn: true }));
+      const customs = state.customProducts.map(p => ({ ...p, sheetIdx: null, isCustom: true }));
+      return [...builtIns, ...customs];
+    }
+
+    function getProductById(id) {
+      const numId = Number(id);
+      return getAllProducts().find(p => Number(p.id) === numId) || null;
     }
 
     function fmtPrice(productOrInr, usdOverride) {
-      if (typeof productOrInr === 'object') {
+      if (productOrInr && typeof productOrInr === 'object') {
         return state.currency === 'INR'
-          ? '₹' + productOrInr.priceInr.toLocaleString('en-IN')
-          : '$ ' + productOrInr.priceUsd.toFixed(2);
+          ? '₹' + Number(productOrInr.priceInr || 0).toLocaleString('en-IN')
+          : '$ ' + Number(productOrInr.priceUsd || 0).toFixed(2);
       }
-      if (state.currency === 'INR') return '₹' + Math.round(productOrInr).toLocaleString('en-IN');
-      const usd = usdOverride !== undefined ? usdOverride : productOrInr / 83;
+      if (state.currency === 'INR') return '₹' + Math.round(Number(productOrInr || 0)).toLocaleString('en-IN');
+      const usd = usdOverride !== undefined ? Number(usdOverride) : Number(productOrInr || 0) / 83;
       return '$ ' + usd.toFixed(2);
     }
 
-    function getUnitPrice(p) {
-      return state.currency === 'INR' ? p.priceInr : p.priceUsd;
-    }
-
     /* =========================================================================
-       3. PROCEDURAL FALLBACK ARTWORK FOR THE 8 NEW PRODUCTS + CUSTOM PHOTO SUPPORT
+       3. IMAGE COMPRESSION + FALLBACK ARTWORK + CROP ENGINE
        ========================================================================= */
     const generatedCanvases = new Map();
 
+    function compressImageFile(file, maxDim = 640, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read file'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const scale = Math.min(maxDim / width, maxDim / height);
+              width = Math.max(1, Math.round(width * scale));
+              height = Math.max(1, Math.round(height * scale));
+            }
+            const cv = document.createElement('canvas');
+            cv.width = width;
+            cv.height = height;
+            const ctx = cv.getContext('2d');
+            ctx.fillStyle = '#1c1922';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = cv.toDataURL('image/jpeg', quality);
+            const approxBytes = Math.round((dataUrl.length * 3) / 4);
+            resolve({ dataUrl, width, height, origBytes: file.size, compBytes: approxBytes });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     function getFallbackDataUrl(p) {
-      if (generatedCanvases.has(p.id)) return generatedCanvases.get(p.id);
+      const cacheKey = `${p.id}|${p.title}|${p.artist}|${p.category}`;
+      if (generatedCanvases.has(cacheKey)) return generatedCanvases.get(cacheKey);
       const cv = document.createElement('canvas');
       cv.width = 560;
       cv.height = 755;
@@ -1850,21 +2193,18 @@
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, cv.width, cv.height);
 
-      // Subtle vignette & frame inset
       const rad = ctx.createRadialGradient(280, 310, 40, 280, 377, 460);
       rad.addColorStop(0, 'rgba(255,240,210,0.16)');
       rad.addColorStop(1, 'rgba(12,10,16,0.58)');
       ctx.fillStyle = rad;
       ctx.fillRect(0, 0, cv.width, cv.height);
 
-      // Motif silhouette per product
       ctx.save();
       ctx.translate(280, 310);
       ctx.strokeStyle = 'rgba(242,236,226,0.85)';
       ctx.fillStyle = 'rgba(242,236,226,0.14)';
       ctx.lineWidth = 4;
-      if (p.id === 15 || p.id === 16 || p.id === 10) {
-        // Shirt / jersey graphic
+      if (p.kind === 'apparel' || p.id === 15 || p.id === 16 || p.id === 10) {
         ctx.beginPath();
         ctx.moveTo(-65, -135); ctx.lineTo(-145, -75); ctx.lineTo(-115, 25);
         ctx.lineTo(-85, 5); ctx.lineTo(-85, 145); ctx.lineTo(85, 145);
@@ -1873,26 +2213,22 @@
         ctx.closePath();
         ctx.fill(); ctx.stroke();
       } else if (p.id === 11) {
-        // Chemical kinetics ring of stars
         ctx.beginPath(); ctx.arc(0, -15, 125, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = '#F3B562';
         ctx.font = '600 32px Oswald, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('2. CHEMICAL KINETICS', 0, -5);
       } else if (p.id === 14) {
-        // Sun & hills
         ctx.beginPath(); ctx.arc(70, -80, 42, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.moveTo(-180, 90); ctx.lineTo(-40, -25); ctx.lineTo(75, 55); ctx.lineTo(180, -10); ctx.lineTo(180, 140); ctx.lineTo(-180, 140); ctx.closePath();
         ctx.fill(); ctx.stroke();
       } else {
-        // Arch portrait frame
         ctx.beginPath(); ctx.roundRect(-115, -145, 230, 290, [115, 115, 12, 12]); ctx.fill(); ctx.stroke();
         ctx.beginPath(); ctx.arc(0, -45, 42, 0, Math.PI * 2); ctx.stroke();
         ctx.beginPath(); ctx.arc(0, 95, 75, Math.PI, 0); ctx.stroke();
       }
       ctx.restore();
 
-      // Label footer on card
       ctx.fillStyle = 'rgba(20,17,24,0.72)';
       ctx.fillRect(0, 585, 560, 170);
       ctx.strokeStyle = 'rgba(184,137,62,0.7)';
@@ -1902,18 +2238,18 @@
       ctx.fillStyle = '#F3B562';
       ctx.font = '500 18px "DM Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(p.category.toUpperCase(), 280, 628);
+      ctx.fillText(String(p.category || 'EDITION').toUpperCase(), 280, 628);
 
       ctx.fillStyle = '#F2ECE2';
-      ctx.font = '600 34px Oswald, sans-serif';
-      ctx.fillText(p.title.toUpperCase(), 280, 676);
+      ctx.font = '600 32px Oswald, sans-serif';
+      ctx.fillText(String(p.title || 'ITEM').slice(0, 22).toUpperCase(), 280, 676);
 
       ctx.fillStyle = 'rgba(242,236,226,0.72)';
       ctx.font = 'italic 22px Newsreader, serif';
-      ctx.fillText(p.artist + ' · ' + p.year, 280, 718);
+      ctx.fillText(`${String(p.artist || '').slice(0, 20)} · ${p.year || 2026}`, 280, 718);
 
-      const url = cv.toDataURL('image/jpeg', 0.9);
-      generatedCanvases.set(p.id, url);
+      const url = cv.toDataURL('image/jpeg', 0.85);
+      generatedCanvases.set(cacheKey, url);
       return url;
     }
 
@@ -1947,13 +2283,13 @@
 
     function refreshAllDomCrops() {
       document.querySelectorAll('[data-prod-id]').forEach(el => {
-        const p = PRODUCTS.find(x => x.id === Number(el.dataset.prodId));
+        const p = getProductById(el.dataset.prodId);
         if (p) applyProductBg(el, p);
       });
     }
 
     /* =========================================================================
-       4. THREE.JS 3D HAUNTED HALL CORRIDOR
+       4. THREE.JS 3D HAUNTED HALL CORRIDOR (DYNAMICALLY SYNCED WITH ADMIN)
        ========================================================================= */
     const smallMQ = window.matchMedia('(max-width: 819px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 500px)');
     const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -2000,7 +2336,6 @@
       return t;
     }
 
-    // Outer Wall
     const outerWall = new THREE.Mesh(
       new THREE.CylinderGeometry(R, R, H, 160, 1, true),
       new THREE.MeshBasicMaterial({
@@ -2011,7 +2346,6 @@
     outerWall.position.y = H / 2;
     scene.add(outerWall);
 
-    // Inner Pillar
     const innerPillar = new THREE.Mesh(
       new THREE.CylinderGeometry(RIN, RIN, H, 120, 1, true),
       new THREE.MeshBasicMaterial({
@@ -2022,7 +2356,6 @@
     innerPillar.position.y = H / 2;
     scene.add(innerPillar);
 
-    // Floor
     const floorCv = document.createElement('canvas');
     floorCv.width = 1024; floorCv.height = 1024;
     const fCtx = floorCv.getContext('2d');
@@ -2041,7 +2374,6 @@
     floor.rotation.x = -Math.PI / 2;
     scene.add(floor);
 
-    // Ceiling
     const ceiling = new THREE.Mesh(
       new THREE.CircleGeometry(R, 160),
       new THREE.MeshBasicMaterial({ color: '#211E26', side: THREE.BackSide })
@@ -2050,7 +2382,7 @@
     ceiling.position.y = H;
     scene.add(ceiling);
 
-    // Shared Glow Texture (Top-lit candle halo)
+    // Top-lit candle halo texture
     const glowCv = document.createElement('canvas');
     glowCv.width = 256; glowCv.height = 512;
     const gCtx = glowCv.getContext('2d');
@@ -2065,7 +2397,6 @@
     gCtx.fillStyle = gg;
     gCtx.fillRect(-128, -200, 256, 400);
     gCtx.restore();
-    // Vertical mask so light pours from above and fades below
     gCtx.globalCompositeOperation = 'destination-in';
     const gm = gCtx.createLinearGradient(0, 0, 0, 512);
     gm.addColorStop(0, 'rgba(255,255,255,1)');
@@ -2079,7 +2410,6 @@
     glowTex.colorSpace = THREE.SRGBColorSpace;
     const glowMat = new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, fog: true });
 
-    // Shared Shadow Texture
     const shadCv = document.createElement('canvas');
     shadCv.width = 256; shadCv.height = 256;
     const sCtx = shadCv.getContext('2d');
@@ -2111,8 +2441,18 @@
     const outerGlowGeo = makeBentGlowGeo(17.98, +1);
     const innerGlowGeo = makeBentGlowGeo(12.22, -1);
 
-    // Label textures (drawn after fonts ready)
+    const wallGroupContainer = new THREE.Group();
+    scene.add(wallGroupContainer);
+
     const labelTextures = new Map();
+    const prodMaterials = new Map();
+    const texLoader = new THREE.TextureLoader();
+    texLoader.setCrossOrigin('anonymous');
+    let baseSheetTex = null;
+
+    let clickablePlanes = [];
+    let wallSlots = [];
+
     function createLabelTexture(p) {
       const cv = document.createElement('canvas');
       cv.width = 640; cv.height = 260;
@@ -2123,28 +2463,25 @@
       return tex;
     }
 
-    function drawAllLabels() {
-      labelTextures.forEach(({ cv, tex, p }) => {
-        const ctx = cv.getContext('2d');
-        ctx.clearRect(0, 0, 640, 260);
-        ctx.fillStyle = '#F2ECE2';
-        ctx.font = '500 54px Newsreader, Georgia, serif';
-        ctx.fillText(p.artist.slice(0, 24), 30, 82);
-        ctx.font = 'italic 400 50px Newsreader, Georgia, serif';
-        ctx.fillText(p.title.slice(0, 26), 30, 150);
-        ctx.fillStyle = 'rgba(242,236,226,0.7)';
-        ctx.font = '400 30px "DM Mono", monospace';
-        const tag = p.kind === 'print' ? 'PRINT' : p.category.toUpperCase();
-        ctx.fillText(`${p.year} · ${tag}`, 30, 215);
-        tex.needsUpdate = true;
-      });
+    function drawSingleLabel(entry) {
+      const { cv, tex, p } = entry;
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, 640, 260);
+      ctx.fillStyle = '#F2ECE2';
+      ctx.font = '500 52px Newsreader, Georgia, serif';
+      ctx.fillText(String(p.artist || '').slice(0, 24), 30, 82);
+      ctx.font = 'italic 400 48px Newsreader, Georgia, serif';
+      ctx.fillText(String(p.title || '').slice(0, 26), 30, 150);
+      ctx.fillStyle = 'rgba(242,236,226,0.7)';
+      ctx.font = '400 28px "DM Mono", monospace';
+      const tag = p.kind === 'print' ? 'PRINT' : String(p.category || 'ITEM').toUpperCase();
+      ctx.fillText(`${p.year || 2026} · ${tag}`, 30, 215);
+      tex.needsUpdate = true;
     }
 
-    // Textures per product
-    const prodMaterials = new Map();
-    const texLoader = new THREE.TextureLoader();
-    texLoader.setCrossOrigin('anonymous');
-    let baseSheetTex = null;
+    function drawAllLabels() {
+      labelTextures.forEach(entry => drawSingleLabel(entry));
+    }
 
     function getProductMaterial(p) {
       if (prodMaterials.has(p.id)) return prodMaterials.get(p.id);
@@ -2174,16 +2511,17 @@
           t.anisotropy = renderer.capabilities.getMaxAnisotropy();
           mat.map = t;
           mat.needsUpdate = true;
+        }, undefined, () => {
+          texLoader.load(getFallbackDataUrl(p), fbTex => {
+            fbTex.colorSpace = THREE.SRGBColorSpace;
+            mat.map = fbTex;
+            mat.needsUpdate = true;
+          });
         });
       }
     }
 
-    // Build all 36 outer wall slots + 24 inner wall slots (distributing all 17 products)
-    const clickablePlanes = [];
-    const wallSlots = [];
-
-    function buildPrintGroup(prodIdx, angle, isOuter) {
-      const p = PRODUCTS[prodIdx];
+    function buildPrintGroup(p, angle, isOuter) {
       const group = new THREE.Group();
       const rad = isOuter ? 17.98 : 12.22;
       group.position.set(rad * Math.cos(angle), 0, rad * Math.sin(angle));
@@ -2211,25 +2549,53 @@
       group.add(plane);
       clickablePlanes.push(plane);
 
-      const labelTex = labelTextures.has(p.id) ? labelTextures.get(p.id).tex : createLabelTexture(p);
+      const labelTex = createLabelTexture(p);
       const label = new THREE.Mesh(labelGeo, new THREE.MeshBasicMaterial({ map: labelTex, transparent: true }));
       label.position.set(-PW / 2 + 0.46, PY - PH / 2 - 0.42, 0.02);
       group.add(label);
 
-      scene.add(group);
+      wallGroupContainer.add(group);
       wallSlots.push({ productId: p.id, angle, isOuter, plane });
     }
 
-    // Outer wall: 36 slots (shows all 9 originals first, then mixes all 17 seamlessly)
-    for (let s = 0; s < 36; s++) {
-      const prodIdx = s < 9 ? s : s % PRODUCTS.length;
-      buildPrintGroup(prodIdx, s * (Math.PI * 2 / 36), true);
+    function rebuildWallProducts() {
+      // Clear previous groups cleanly
+      while (wallGroupContainer.children.length > 0) {
+        const grp = wallGroupContainer.children[0];
+        grp.traverse(obj => {
+          if (obj.isMesh && obj.geometry === labelGeo && obj.material) {
+            obj.material.dispose();
+          }
+        });
+        wallGroupContainer.remove(grp);
+      }
+      labelTextures.forEach(({ tex }) => tex.dispose());
+      labelTextures.clear();
+      clickablePlanes = [];
+      wallSlots = [];
+
+      const list = getAllProducts();
+      if (!list.length) return;
+
+      // Prioritize newly added custom items right on the inner wall near start so user sees them fast
+      const customFirst = [...list.filter(p => p.isCustom).reverse(), ...list.filter(p => !p.isCustom)];
+
+      // Outer wall: 36 slots
+      for (let s = 0; s < 36; s++) {
+        const p = s < 9 ? list[s % list.length] : customFirst[(s - 9) % customFirst.length];
+        buildPrintGroup(p, s * (Math.PI * 2 / 36), true);
+      }
+      // Inner wall: 24 slots
+      for (let k = 0; k < 24; k++) {
+        const p = customFirst[k % customFirst.length];
+        buildPrintGroup(p, (k + 0.5) * (Math.PI * 2 / 24), false);
+      }
+
+      list.forEach(p => updateProduct3DTexture(p));
+      drawAllLabels();
     }
-    // Inner wall: 24 slots (features new items & original prints together)
-    for (let k = 0; k < 24; k++) {
-      const prodIdx = (k + 9) % PRODUCTS.length;
-      buildPrintGroup(prodIdx, (k + 0.5) * (Math.PI * 2 / 24), false);
-    }
+
+    rebuildWallProducts();
 
     /* =========================================================================
        5. CAMERA POSE, WALKING, FOCUS GLIDE & OPENING INTRO
@@ -2263,7 +2629,7 @@
     let focusedSlot = null;
     let lastViewedProductId = 0;
     let activeView = 'gallery';
-    let glide = null; // { from, to, start, dur, mode }
+    let glide = null;
     let introDone = false;
 
     function applyCameraPose(p) {
@@ -2405,7 +2771,6 @@
       }
     });
 
-    // Project 3D plane bounds to screen rect for WAAPI Flyer
     function getPlaneScreenRect(plane) {
       plane.updateWorldMatrix(true, false);
       const corners = [
@@ -2425,7 +2790,6 @@
       return { left: minX, top: minY, width: Math.max(40, maxX - minX), height: Math.max(50, maxY - minY) };
     }
 
-    // Position "ENTER THE COLLECTION →" 26u right of headline
     function positionEnterLink() {
       const link = document.getElementById('enterLink');
       const h1 = document.getElementById('mainHeadline');
@@ -2440,7 +2804,6 @@
       link.style.left = (rect.right - rowRect.left + 26 * u) + 'px';
     }
 
-    // Opening Entrance Animation
     function runIntro() {
       if (introDone) return;
       introDone = true;
@@ -2476,7 +2839,6 @@
       });
     }
 
-    // Load Artwork Sheet + Fonts, with 4s failsafe
     let sheetReady = false, fontsReady = false;
     function checkReady() { if (sheetReady && fontsReady) runIntro(); }
 
@@ -2484,7 +2846,7 @@
       SHEET_URL,
       tex => {
         baseSheetTex = tex;
-        PRODUCTS.forEach(p => { if (p.sheetIdx !== null) updateProduct3DTexture(p); });
+        getAllProducts().forEach(p => { if (p.sheetIdx !== null) updateProduct3DTexture(p); });
         sheetReady = true;
         checkReady();
       },
@@ -2494,7 +2856,6 @@
     document.fonts.ready.then(() => { fontsReady = true; checkReady(); });
     setTimeout(runIntro, 4000);
 
-    // Main Render Loop
     let lastTime = performance.now();
     function animate(now) {
       requestAnimationFrame(animate);
@@ -2528,7 +2889,6 @@
 
       applyCameraPose(pose);
 
-      // Mobile focused OPEN THE PRINT pill auto positioning
       if (focusedSlot && smallMQ.matches && activeView === 'gallery') {
         const rect = getPlaneScreenRect(focusedSlot.plane);
         const pill = document.getElementById('openPill');
@@ -2551,9 +2911,9 @@
     });
 
     /* =========================================================================
-       6. E-COMMERCE APP LOGIC (VIEWS, DETAIL, BAG, PIN API, PAYMENT, ORDERS, PROFILE)
+       6. E-COMMERCE & ADMIN APP LOGIC
        ========================================================================= */
-    let currentProduct = PRODUCTS[0];
+    let currentProduct = getAllProducts()[0] || BASE_PRODUCTS[0];
     let currentQty = 1;
     let selectedOptions = {};
     let activePayMethod = 'UPI';
@@ -2561,12 +2921,20 @@
     let activeHomeCat = 'All';
     let activeListCat = 'All';
 
+    // Triple-tap logo tracker
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+
+    // Temporary image state while editing inside Admin Panel
+    let adminDraftImage = null; // dataUrl or httpsUrl, or '' if explicitly cleared
+    let adminImageTouched = false;
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(t._tid);
-      t._tid = setTimeout(() => t.classList.remove('show'), 2500);
+      t._tid = setTimeout(() => t.classList.remove('show'), 2700);
     }
 
     function updateNavBadges() {
@@ -2580,72 +2948,87 @@
       wb.classList.toggle('show', state.wishlist.length > 0);
 
       document.getElementById('currencyLabel').textContent = state.currency === 'INR' ? 'INR ₹' : 'USD $';
+      const totalItems = getAllProducts().length;
+      document.getElementById('homeTotalCount').textContent = totalItems;
+      document.getElementById('homeBrowseBtn').textContent = `BROWSE ALL ${totalItems} ITEMS`;
+      document.getElementById('listPageSub').textContent = `${totalItems} total curated prints & products. Click any piece to view details.`;
     }
 
     function makeProductCardHTML(p) {
       const wished = state.wishlist.includes(p.id);
-      const isNew = p.id >= 9;
+      const badgeText = p.tag || (p.isCustom ? 'ADDED' : '');
       return `
         <article class="p-card" onclick="app.openProduct(${p.id}, this)">
           <div class="p-card-img-wrap" data-prod-id="${p.id}">
-            ${isNew ? `<span class="p-card-tag">NEW</span>` : ''}
+            ${badgeText ? `<span class="p-card-tag">${escHtml(badgeText)}</span>` : ''}
             <button class="p-card-wish ${wished ? 'saved' : ''}" onclick="event.stopPropagation();app.toggleWishlist(${p.id})" title="Wishlist">
               <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.8-9.2-9.2C1.6 8 4 5 7.2 5c2 0 3.6 1.1 4.8 2.6C13.2 6.1 14.8 5 16.8 5 20 5 22.4 8 21.2 11.3c-1.7 4.4-9.2 9.2-9.2 9.2z"/></svg>
             </button>
           </div>
-          <div class="p-card-title">${p.title}</div>
-          <div class="p-card-artist">${p.artist}</div>
+          <div class="p-card-title">${escHtml(p.title)}</div>
+          <div class="p-card-artist">${escHtml(p.artist)}</div>
           <div class="p-card-price">${fmtPrice(p)}</div>
         </article>
       `;
     }
 
     function renderCategoryTabs(containerId, activeCat, onSelectFnName) {
-      const cats = ['All', ...new Set(PRODUCTS.map(p => p.category))];
+      const cats = ['All', ...new Set(getAllProducts().map(p => p.category))];
+      if (!cats.includes(activeCat)) {
+        activeCat = 'All';
+        if (onSelectFnName === 'setHomeCat') activeHomeCat = 'All';
+        if (onSelectFnName === 'setListCat') activeListCat = 'All';
+      }
       document.getElementById(containerId).innerHTML = cats.map(c =>
-        `<button class="chip ${c === activeCat ? 'on' : ''}" onclick="app.${onSelectFnName}('${c.replace(/'/g, "\\'")}')">${c}</button>`
+        `<button class="chip ${c === activeCat ? 'on' : ''}" onclick="app.${onSelectFnName}('${c.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')">${escHtml(c)}</button>`
       ).join('');
     }
 
     function renderHome() {
+      updateNavBadges();
       renderCategoryTabs('homeCatTabs', activeHomeCat, 'setHomeCat');
-      const items = activeHomeCat === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === activeHomeCat);
+      const all = getAllProducts();
+      const items = activeHomeCat === 'All' ? all : all.filter(p => p.category === activeHomeCat);
       document.getElementById('homeGrid').innerHTML = items.map(makeProductCardHTML).join('');
       requestAnimationFrame(refreshAllDomCrops);
     }
 
     function renderList() {
+      updateNavBadges();
       renderCategoryTabs('listCatTabs', activeListCat, 'setListCat');
-      const items = activeListCat === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === activeListCat);
+      const all = getAllProducts();
+      const items = activeListCat === 'All' ? all : all.filter(p => p.category === activeListCat);
       document.getElementById('listGrid').innerHTML = items.map(makeProductCardHTML).join('');
       requestAnimationFrame(refreshAllDomCrops);
     }
 
     function openProductInternal(prodId, sourceRect) {
-      const p = PRODUCTS.find(x => x.id === prodId) || PRODUCTS[0];
+      const all = getAllProducts();
+      const p = getProductById(prodId) || all[0];
+      if (!p) return;
       currentProduct = p;
       lastViewedProductId = p.id;
       currentQty = 1;
 
       if (p.kind === 'apparel') {
-        selectedOptions = { Fabric: 'Premium Cotton', Size: 'M (40)', Fit: 'Regular Fit', Edition: 'Standard' };
+        selectedOptions = { Fabric: 'Premium Cotton', Size: 'M (40)', Fit: 'Regular Fit' };
       } else {
         selectedOptions = { Paper: 'Art Paper', Size: '11.7 × 16.5" (A3)', Signature: 'Unsigned', Frame: 'Unframed' };
       }
 
-      document.getElementById('pCategoryTag').textContent = p.category.toUpperCase();
+      document.getElementById('pCategoryTag').textContent = String(p.category || '').toUpperCase();
       document.getElementById('pTitle').textContent = p.title;
       document.getElementById('pArtist').textContent = `${p.artist}, ${p.year}`;
       document.getElementById('pDesc').textContent = p.desc;
       document.getElementById('pPrice').textContent = fmtPrice(p);
       document.getElementById('pQtyVal').textContent = '1';
-      document.getElementById('pEditionNo').textContent = `${p.id + 1}/${PRODUCTS.length}`;
+      const idx = all.findIndex(x => x.id === p.id);
+      document.getElementById('pEditionNo').textContent = `${idx + 1}/${all.length}`;
       document.getElementById('pWishBtn').classList.toggle('saved', state.wishlist.includes(p.id));
 
       renderProductOptions(p);
       renderCollectionRow(p);
 
-      // Show page
       showView('product');
       const pageEl = document.getElementById('productPage');
       pageEl.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2718,9 +3101,9 @@
         ];
         container.innerHTML = groups.map(g => `
           <div class="opt-group">
-            <div class="opt-label">${g.key}: <span>${selectedOptions[g.key]}</span></div>
+            <div class="opt-label">${g.key}: <span>${escHtml(selectedOptions[g.key])}</span></div>
             <div class="chips">
-              ${g.vals.map(v => `<button class="chip ${selectedOptions[g.key] === v ? 'on' : ''}" onclick="app.selectOption('${g.key}','${v.replace(/'/g, "\\'")}')">${v}</button>`).join('')}
+              ${g.vals.map(v => `<button class="chip ${selectedOptions[g.key] === v ? 'on' : ''}" onclick="app.selectOption('${g.key}','${v.replace(/'/g, "\\'")}')">${escHtml(v)}</button>`).join('')}
             </div>
           </div>
         `).join('');
@@ -2737,14 +3120,14 @@
         ];
         container.innerHTML = groups.map(g => `
           <div class="opt-group">
-            <div class="opt-label">${g.key}: <span>${selectedOptions[g.key]}</span></div>
+            <div class="opt-label">${g.key}: <span>${escHtml(selectedOptions[g.key])}</span></div>
             <div class="chips">
-              ${g.vals.map(v => `<button class="chip ${selectedOptions[g.key] === v ? 'on' : ''}" onclick="app.selectOption('${g.key}','${v.replace(/'/g, "\\'")}')">${v}</button>`).join('')}
+              ${g.vals.map(v => `<button class="chip ${selectedOptions[g.key] === v ? 'on' : ''}" onclick="app.selectOption('${g.key}','${v.replace(/'/g, "\\'")}')">${escHtml(v)}</button>`).join('')}
             </div>
           </div>
         `).join('') + `
           <div class="opt-group">
-            <div class="opt-label">Frame: <span>${selectedOptions.Frame}</span></div>
+            <div class="opt-label">Frame: <span>${escHtml(selectedOptions.Frame)}</span></div>
             <div class="chips">
               ${frames.map(f => `
                 <button class="frame-chip ${selectedOptions.Frame === f.name ? 'on' : ''}" onclick="app.selectOption('Frame','${f.name}')">
@@ -2760,9 +3143,12 @@
     }
 
     function renderCollectionRow(p) {
-      const idx = PRODUCTS.findIndex(x => x.id === p.id);
-      const four = [0, 1, 2, 3].map(off => PRODUCTS[(idx + off) % PRODUCTS.length]);
-      document.getElementById('collectionRow').innerHTML = four.map(makeProductCardHTML).join('');
+      const all = getAllProducts();
+      const idx = all.findIndex(x => x.id === p.id);
+      const count = Math.min(4, all.length);
+      const items = [];
+      for (let off = 0; off < count; off++) items.push(all[(idx + off) % all.length]);
+      document.getElementById('collectionRow').innerHTML = items.map(makeProductCardHTML).join('');
       requestAnimationFrame(refreshAllDomCrops);
     }
 
@@ -2770,10 +3156,10 @@
     function getBagMetrics() {
       let subInr = 0, subUsd = 0;
       state.bag.forEach(item => {
-        const p = PRODUCTS.find(x => x.id === item.id);
+        const p = getProductById(item.id);
         if (p) {
-          subInr += p.priceInr * item.qty;
-          subUsd += p.priceUsd * item.qty;
+          subInr += Number(p.priceInr) * item.qty;
+          subUsd += Number(p.priceUsd) * item.qty;
         }
       });
       const discInr = appliedCoupon === 'LANTERN10' ? Math.round(subInr * 0.1) : (appliedCoupon === 'WELCOME100' ? Math.min(100, subInr) : 0);
@@ -2789,19 +3175,21 @@
 
     function renderBag(animateNewest = false) {
       const list = document.getElementById('bagList');
+      // Drop references to deleted products safely
+      state.bag = state.bag.filter(i => !!getProductById(i.id));
       if (!state.bag.length) {
         list.innerHTML = `<div style="font-family:var(--f-mono);font-size:12px;color:var(--ink-60);text-align:center;margin-top:110px;">YOUR BAG IS EMPTY</div>`;
       } else {
         list.innerHTML = state.bag.map((item, i) => {
-          const p = PRODUCTS.find(x => x.id === item.id);
+          const p = getProductById(item.id);
           if (!p) return '';
           return `
             <div class="bag-item ${animateNewest && i === state.bag.length - 1 ? 'entering' : ''}" data-bag-idx="${i}">
               <div class="bag-thumb" data-prod-id="${p.id}"></div>
               <div class="bag-meta">
-                <h4>${p.title}</h4>
-                <div class="artist">${p.artist}</div>
-                <div class="sub">${item.variant}</div>
+                <h4>${escHtml(p.title)}</h4>
+                <div class="artist">${escHtml(p.artist)}</div>
+                <div class="sub">${escHtml(item.variant)}</div>
                 <div class="sub" style="color:var(--chip-on);">${fmtPrice(p.priceInr * item.qty, p.priceUsd * item.qty)}</div>
                 <div class="bag-ctrl">
                   <div class="mini-qty">
@@ -2835,7 +3223,7 @@
       const stateEl = document.getElementById(prefix + 'State');
       const areaEl = document.getElementById(prefix + 'Area');
 
-      const clean = pin.replace(/\D/g, '');
+      const clean = String(pin).replace(/\D/g, '');
       if (clean.length < 6) {
         statusEl.textContent = 'Enter 6-digit PIN code';
         statusEl.className = 'pin-status';
@@ -2853,7 +3241,7 @@
           const offices = data[0].PostOffice;
           cityEl.value = offices[0].District || offices[0].Block || '';
           stateEl.value = offices[0].State || '';
-          areaEl.innerHTML = offices.map(o => `<option value="${o.Name}">${o.Name} (${o.BranchType})</option>`).join('');
+          areaEl.innerHTML = offices.map(o => `<option value="${escAttr(o.Name)}">${escHtml(o.Name)} (${escHtml(o.BranchType)})</option>`).join('');
           statusEl.textContent = `✓ Verified: ${cityEl.value}, ${stateEl.value}`;
           statusEl.className = 'pin-status ok';
           return;
@@ -2864,11 +3252,11 @@
         if (fb) {
           cityEl.value = fb.city;
           stateEl.value = fb.state;
-          areaEl.innerHTML = fb.areas.map(a => `<option value="${a}">${a}</option>`).join('');
+          areaEl.innerHTML = fb.areas.map(a => `<option value="${escAttr(a)}">${escHtml(a)}</option>`).join('');
           statusEl.textContent = `✓ Auto-filled (Offline DB): ${fb.city}, ${fb.state}`;
           statusEl.className = 'pin-status ok';
         } else {
-          statusEl.textContent = 'PIN not found online — you can enter City & State manually.';
+          statusEl.textContent = 'PIN not found online — enter City & State manually.';
           statusEl.className = 'pin-status err';
           areaEl.innerHTML = `<option value="Main Area">Main Area</option>`;
         }
@@ -2879,16 +3267,16 @@
       const renderCards = (selectable) => {
         if (!state.addresses.length) return `<p style="color:var(--ink-60);font-size:13px;">No saved addresses yet. Add one below.</p>`;
         return state.addresses.map(a => `
-          <div class="addr-card ${selectable && state.selectedAddrId === a.id ? 'selected' : ''}" onclick="${selectable ? `app.selectAddress('${a.id}')` : ''}">
+          <div class="addr-card ${selectable && state.selectedAddrId === a.id ? 'selected' : ''}" onclick="${selectable ? `app.selectAddress('${escAttr(a.id)}')` : ''}">
             <div>
-              <strong>${a.name}</strong><span class="addr-badge">${a.type || 'Home'}</span>
+              <strong>${escHtml(a.name)}</strong><span class="addr-badge">${escHtml(a.type || 'Home')}</span>
               <div style="font-size:13.5px;color:var(--ink-60);margin-top:5px;">
-                ${a.line}${a.landmark ? ', ' + a.landmark : ''}<br/>
-                ${a.area ? a.area + ', ' : ''}${a.city}, ${a.state} — <strong>${a.pin}</strong><br/>
-                Phone: ${a.phone}
+                ${escHtml(a.line)}${a.landmark ? ', ' + escHtml(a.landmark) : ''}<br/>
+                ${a.area ? escHtml(a.area) + ', ' : ''}${escHtml(a.city)}, ${escHtml(a.state)} — <strong>${escHtml(a.pin)}</strong><br/>
+                Phone: ${escHtml(a.phone)}
               </div>
             </div>
-            <button style="color:var(--danger);font-family:var(--f-mono);font-size:11px;align-self:start;" onclick="event.stopPropagation();app.deleteAddress('${a.id}')">DELETE</button>
+            <button style="color:var(--danger);font-family:var(--f-mono);font-size:11px;align-self:start;" onclick="event.stopPropagation();app.deleteAddress('${escAttr(a.id)}')">DELETE</button>
           </div>
         `).join('');
       };
@@ -2898,8 +3286,8 @@
 
       const m = getBagMetrics();
       document.getElementById('addrSummaryItems').innerHTML = state.bag.map(it => {
-        const p = PRODUCTS.find(x => x.id === it.id);
-        return p ? `<div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:8px;"><span>${p.title} × ${it.qty}</span><span>${fmtPrice(p.priceInr * it.qty, p.priceUsd * it.qty)}</span></div>` : '';
+        const p = getProductById(it.id);
+        return p ? `<div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:8px;"><span>${escHtml(p.title)} × ${it.qty}</span><span>${fmtPrice(p.priceInr * it.qty, p.priceUsd * it.qty)}</span></div>` : '';
       }).join('') || '<p style="color:var(--ink-60);">Bag is empty</p>';
 
       document.getElementById('addrSubtotal').textContent = fmtPrice(m.subInr, m.subUsd);
@@ -2913,7 +3301,6 @@
       const ctx = cv.getContext('2d');
       ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 120, 120);
       ctx.fillStyle = '#111';
-      // Finder squares
       [[8,8],[84,8],[8,84]].forEach(([x,y]) => {
         ctx.fillRect(x, y, 28, 28);
         ctx.fillStyle = '#fff'; ctx.fillRect(x+4, y+4, 20, 20);
@@ -2931,7 +3318,7 @@
     function renderPaymentView() {
       const addr = state.addresses.find(a => a.id === state.selectedAddrId) || state.addresses[0];
       document.getElementById('payAddrPreview').innerHTML = addr
-        ? `<strong>${addr.name}</strong> (${addr.type})<br/>${addr.line}, ${addr.area || ''}<br/>${addr.city}, ${addr.state} - ${addr.pin}<br/>Phone: ${addr.phone}`
+        ? `<strong>${escHtml(addr.name)}</strong> (${escHtml(addr.type)})<br/>${escHtml(addr.line)}, ${escHtml(addr.area || '')}<br/>${escHtml(addr.city)}, ${escHtml(addr.state)} - ${escHtml(addr.pin)}<br/>Phone: ${escHtml(addr.phone)}`
         : 'No address selected.';
 
       const m = getBagMetrics();
@@ -2940,6 +3327,14 @@
       document.getElementById('payShipping').textContent = m.shipInr === 0 ? 'FREE' : fmtPrice(m.shipInr, m.shipUsd);
       document.getElementById('payTotal').textContent = fmtPrice(m.totInr, m.totUsd);
       drawMiniQr();
+    }
+
+    function statusToStepIndex(status) {
+      if (status === 'Delivered') return 3;
+      if (status === 'Shipped') return 2;
+      if (status === 'Packed') return 1;
+      if (status === 'Confirmed') return 0;
+      return -1;
     }
 
     function renderOrders() {
@@ -2955,14 +3350,14 @@
       }
       el.innerHTML = state.orders.map(o => {
         const steps = ['Order Placed', 'Packed', 'Shipped', 'Delivered'];
-        const stepIdx = o.status === 'Cancelled' ? -1 : (o.stepIndex ?? 1);
+        const stepIdx = o.status === 'Cancelled' ? -1 : (o.stepIndex ?? statusToStepIndex(o.status));
         return `
           <div class="order-card">
             <div class="order-top">
-              <div><strong>ORDER #${o.id}</strong> · ${o.date}</div>
+              <div><strong>ORDER #${escHtml(o.id)}</strong> · ${escHtml(o.date)}</div>
               <div>
-                <span style="color:${o.status === 'Cancelled' ? 'var(--danger)' : 'var(--chip-on)'};">${o.status.toUpperCase()}</span>
-                · <strong>${o.totalFormatted}</strong> (${o.payMethod})
+                <span style="color:${o.status === 'Cancelled' ? 'var(--danger)' : 'var(--chip-on)'};">${escHtml(o.status).toUpperCase()}</span>
+                · <strong>${escHtml(o.totalFormatted)}</strong> (${escHtml(o.payMethod)})
               </div>
             </div>
             ${o.status !== 'Cancelled' ? `
@@ -2970,14 +3365,14 @@
                 ${steps.map((s, idx) => `<div class="track-step ${idx <= stepIdx ? 'done' : ''}">${s}</div>`).join('')}
               </div>` : ''}
             <div style="font-size:14px;color:var(--ink-60);margin-bottom:12px;">
-              <strong>Ship to:</strong> ${o.address.name}, ${o.address.line}, ${o.address.city}, ${o.address.state} - ${o.address.pin}
+              <strong>Ship to:</strong> ${escHtml(o.address.name)}, ${escHtml(o.address.line)}, ${escHtml(o.address.city)}, ${escHtml(o.address.state)} - ${escHtml(o.address.pin)}
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-              ${o.items.map(it => `<span class="addr-badge" style="margin:0;padding:4px 8px;">${it.title} (${it.variant}) × ${it.qty}</span>`).join('')}
+              ${o.items.map(it => `<span class="addr-badge" style="margin:0;padding:4px 8px;">${escHtml(it.title)} (${escHtml(it.variant)}) × ${it.qty}</span>`).join('')}
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="btn-outline" onclick="app.openInvoice('${o.id}')">VIEW / PRINT INVOICE</button>
-              ${o.status !== 'Cancelled' ? `<button class="btn-outline" style="color:var(--danger);border-color:var(--danger);" onclick="app.cancelOrder('${o.id}')">CANCEL ORDER</button>` : ''}
+              <button class="btn-outline" onclick="app.openInvoice('${escAttr(o.id)}')">VIEW / PRINT INVOICE</button>
+              ${o.status !== 'Cancelled' && o.status !== 'Delivered' ? `<button class="btn-danger" onclick="app.cancelOrder('${escAttr(o.id)}')">CANCEL ORDER</button>` : ''}
             </div>
           </div>
         `;
@@ -2990,26 +3385,162 @@
       document.getElementById('profPhone').value = state.profile.phone || '';
       renderAddressViews();
 
-      const wishItems = PRODUCTS.filter(p => state.wishlist.includes(p.id));
+      const all = getAllProducts();
+      const wishItems = all.filter(p => state.wishlist.includes(p.id));
       document.getElementById('wishlistGrid').innerHTML = wishItems.length
         ? wishItems.map(makeProductCardHTML).join('')
         : `<p style="color:var(--ink-60);">No items in your wishlist yet.</p>`;
 
-      document.getElementById('photoMgrGrid').innerHTML = PRODUCTS.filter(p => p.id >= 9).map(p => `
+      document.getElementById('photoMgrGrid').innerHTML = all.filter(p => p.sheetIdx === null).map(p => `
         <div class="photo-mgr-item">
           <div class="photo-mgr-thumb" data-prod-id="${p.id}"></div>
           <div style="flex:1;min-width:0;">
-            <strong style="font-size:14px;display:block;">${p.title}</strong>
-            <span style="font-family:var(--f-mono);font-size:10px;color:var(--ink-60);">${p.category}</span>
+            <strong style="font-size:14px;display:block;">${escHtml(p.title)}</strong>
+            <span style="font-family:var(--f-mono);font-size:10px;color:var(--ink-60);">${escHtml(p.category)}</span>
             <input type="file" accept="image/*" style="margin-top:8px;padding:6px;font-size:11px;" onchange="app.uploadProductPhoto(${p.id}, this)" />
             <div style="display:flex;gap:6px;margin-top:6px;">
-              <input id="urlIn_${p.id}" placeholder="Or paste ImgBB URL..." value="${(state.customPhotos[p.id] && state.customPhotos[p.id].startsWith('http')) ? state.customPhotos[p.id] : ''}" style="padding:6px 8px;font-size:11px;" />
+              <input id="urlIn_${p.id}" placeholder="Or paste ImgBB URL..." value="${(state.customPhotos[p.id] && state.customPhotos[p.id].startsWith('http')) ? escAttr(state.customPhotos[p.id]) : ''}" style="padding:6px 8px;font-size:11px;" />
               <button class="btn-outline" style="padding:6px 10px;font-size:10px;" onclick="app.setProductPhotoUrl(${p.id})">SET</button>
             </div>
           </div>
         </div>
       `).join('');
       requestAnimationFrame(refreshAllDomCrops);
+    }
+
+    /* --- ADMIN PANEL RENDERERS --- */
+    function renderAdminDashboard() {
+      const all = getAllProducts();
+      const customCount = state.customProducts.length;
+      const revInr = state.orders
+        .filter(o => o.status !== 'Cancelled')
+        .reduce((sum, o) => sum + Number(o.totalInrRaw || 0), 0);
+      const revUsd = state.orders
+        .filter(o => o.status !== 'Cancelled')
+        .reduce((sum, o) => sum + Number(o.totalUsdRaw || 0), 0);
+      const activeOrders = state.orders.filter(o => o.status !== 'Cancelled' && o.status !== 'Delivered').length;
+
+      document.getElementById('adminStatsGrid').innerHTML = `
+        <div class="admin-stat"><div class="lbl">Total Products</div><div class="val">${all.length}</div></div>
+        <div class="admin-stat"><div class="lbl">Added via Admin</div><div class="val">${customCount}</div></div>
+        <div class="admin-stat"><div class="lbl">Total Orders</div><div class="val">${state.orders.length}</div></div>
+        <div class="admin-stat"><div class="lbl">Active Orders</div><div class="val">${activeOrders}</div></div>
+        <div class="admin-stat"><div class="lbl">Revenue</div><div class="val">${fmtPrice(revInr, revUsd)}</div></div>
+      `;
+
+      const usedBytes = getLocalStorageBytes();
+      const maxBytes = 5 * 1024 * 1024;
+      const usedKb = Math.round(usedBytes / 1024);
+      const maxKb = 5120;
+      const pct = Math.min(100, Math.round((usedBytes / maxBytes) * 100));
+      document.getElementById('admStorageText').textContent = `${usedKb.toLocaleString('en-IN')} KB / ${maxKb.toLocaleString('en-IN')} KB`;
+      document.getElementById('admStoragePct').textContent = `${pct}%`;
+      const fill = document.getElementById('admStorageFill');
+      fill.style.width = `${Math.max(2, pct)}%`;
+      fill.style.background = pct > 80 ? 'var(--danger)' : pct > 55 ? 'var(--warn)' : 'var(--success)';
+
+      const rec = state.orders.slice(0, 4);
+      document.getElementById('admRecentOrders').innerHTML = rec.length
+        ? rec.map(o => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ink-15);">
+            <span><strong>#${escHtml(o.id)}</strong> · ${escHtml(o.address.name)}</span>
+            <span style="color:var(--chip-on);font-family:var(--f-mono);font-size:11px;">${escHtml(o.status)} · ${escHtml(o.totalFormatted)}</span>
+          </div>`).join('')
+        : 'No orders placed yet.';
+
+      // Update category datalist suggestions
+      const cats = [...new Set(all.map(p => p.category))];
+      document.getElementById('admCategoryList').innerHTML = cats.map(c => `<option value="${escAttr(c)}"></option>`).join('');
+    }
+
+    function renderAdminProducts() {
+      const q = (document.getElementById('admProdSearch')?.value || '').trim().toLowerCase();
+      const list = getAllProducts().filter(p =>
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.artist.toLowerCase().includes(q)
+      );
+      document.getElementById('admRestoreHiddenBtn').style.display = state.hiddenBuiltIns.length ? 'inline-flex' : 'none';
+
+      document.getElementById('admProdGrid').innerHTML = list.map(p => {
+        const isEdited = !!state.productOverrides[p.id];
+        const sourceLabel = p.isCustom ? 'LOCAL ADDED' : (isEdited ? 'BUILT-IN (EDITED)' : (p.sheetIdx !== null ? 'SHEET ORIGINAL' : 'BUILT-IN'));
+        return `
+          <div class="admin-prod-card">
+            <div class="photo-mgr-thumb" data-prod-id="${p.id}"></div>
+            <div style="flex:1;min-width:0;">
+              <span class="source-pill">${sourceLabel}</span>
+              <strong style="display:block;font-size:15px;">${escHtml(p.title)}</strong>
+              <div style="font-size:12px;color:var(--ink-60);">${escHtml(p.artist)} · ${escHtml(p.category)}</div>
+              <div style="font-family:var(--f-mono);font-size:12px;color:var(--chip-on);margin-top:4px;">₹${Number(p.priceInr).toLocaleString('en-IN')} / $${Number(p.priceUsd).toFixed(2)}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+                <button class="btn-outline" style="padding:5px 9px;font-size:10px;" onclick="app.editAdminProduct(${p.id})">EDIT</button>
+                <button class="btn-outline" style="padding:5px 9px;font-size:10px;" onclick="app.openProduct(${p.id})">VIEW</button>
+                <button class="btn-danger" style="padding:5px 9px;font-size:10px;" onclick="app.deleteAdminProduct(${p.id})">${p.isCustom ? 'DELETE' : 'HIDE'}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('') || `<p style="color:var(--ink-60);">No products match your search.</p>`;
+      requestAnimationFrame(refreshAllDomCrops);
+    }
+
+    function renderAdminOrders() {
+      const box = document.getElementById('admOrdersList');
+      if (!state.orders.length) {
+        box.innerHTML = `<p style="color:var(--ink-60);">No orders yet.</p>`;
+        return;
+      }
+      const statuses = ['Confirmed', 'Packed', 'Shipped', 'Delivered', 'Cancelled'];
+      box.innerHTML = state.orders.map(o => `
+        <div class="order-card" style="background:rgba(255,255,255,0.02);">
+          <div class="order-top">
+            <div><strong>#${escHtml(o.id)}</strong> · ${escHtml(o.date)} · ${escHtml(o.payMethod)}</div>
+            <strong style="color:var(--chip-on);">${escHtml(o.totalFormatted)}</strong>
+          </div>
+          <div style="font-size:13.5px;color:var(--ink-60);margin:10px 0;">
+            <strong>${escHtml(o.address.name)}</strong> (${escHtml(o.address.phone)}) — ${escHtml(o.address.line)}, ${escHtml(o.address.city)}, ${escHtml(o.address.state)} ${escHtml(o.address.pin)}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            ${o.items.map(it => `<span class="addr-badge" style="margin:0;">${escHtml(it.title)} × ${it.qty}</span>`).join('')}
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <label style="font-family:var(--f-mono);font-size:11px;color:var(--ink-60);">STATUS:</label>
+            <select style="width:auto;padding:7px 10px;font-size:12px;" onchange="app.updateOrderStatus('${escAttr(o.id)}', this.value)">
+              ${statuses.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <button class="btn-outline" style="padding:7px 11px;font-size:11px;" onclick="app.openInvoice('${escAttr(o.id)}')">INVOICE</button>
+            <button class="btn-danger" style="padding:7px 11px;font-size:11px;" onclick="app.deleteAdminOrder('${escAttr(o.id)}')">DELETE</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateAdminPreviewEl() {
+      const box = document.getElementById('admThumbPreview');
+      if (!box) return;
+      if (adminDraftImage) {
+        box.style.backgroundImage = `url("${adminDraftImage}")`;
+        box.style.backgroundSize = 'cover';
+        box.style.backgroundPosition = 'center';
+        box.textContent = '';
+      } else {
+        box.style.backgroundImage = 'none';
+        box.textContent = 'Auto-generated / default card';
+      }
+    }
+
+    function syncAllViewsAfterCatalogChange() {
+      updateNavBadges();
+      rebuildWallProducts();
+      renderBag(false);
+      if (activeView === 'home') renderHome();
+      if (activeView === 'list') renderList();
+      if (activeView === 'profile') renderProfile();
+      if (activeView === 'admin') {
+        renderAdminDashboard();
+        renderAdminProducts();
+      }
     }
 
     /* --- VIEW ROUTER --- */
@@ -3020,7 +3551,8 @@
       address: 'addressPage',
       payment: 'paymentPage',
       orders: 'ordersPage',
-      profile: 'profilePage'
+      profile: 'profilePage',
+      admin: 'adminPage'
     };
 
     function showView(name) {
@@ -3046,9 +3578,13 @@
       if (name === 'payment') renderPaymentView();
       if (name === 'orders') renderOrders();
       if (name === 'profile') renderProfile();
+      if (name === 'admin') {
+        renderAdminDashboard();
+        renderAdminProducts();
+        renderAdminOrders();
+      }
 
       if (inGallery) {
-        // Return to outer-wall copy of last viewed print nearest current angle
         const outerCopies = wallSlots.filter(s => s.isOuter && s.productId === lastViewedProductId);
         if (outerCopies.length && !focusedSlot) {
           let best = outerCopies[0];
@@ -3063,9 +3599,304 @@
     }
 
     /* =========================================================================
-       7. GLOBAL APP API (EXPOSED TO INLINE HANDLERS)
+       7. GLOBAL APP API
        ========================================================================= */
     window.app = {
+      handleLogoTap() {
+        logoTapCount++;
+        clearTimeout(logoTapTimer);
+        if (logoTapCount >= 3) {
+          logoTapCount = 0;
+          this.openAdmin();
+          return;
+        }
+        logoTapTimer = setTimeout(() => {
+          if (logoTapCount > 0 && logoTapCount < 3) {
+            this.openView('gallery');
+          }
+          logoTapCount = 0;
+        }, 360);
+      },
+
+      openAdmin() {
+        this.toggleDrawer(false);
+        showView('admin');
+        this.openAdminTab('dashboard');
+        showToast('Admin Panel Unlocked (3-Tap)');
+      },
+
+      openAdminTab(tab) {
+        ['dashboard', 'add', 'products', 'orders', 'backup'].forEach(t => {
+          document.getElementById('atab-' + t).style.display = t === tab ? 'block' : 'none';
+        });
+        document.querySelectorAll('#adminTabs button').forEach(b => {
+          b.classList.toggle('on', b.dataset.atab === tab);
+        });
+        if (tab === 'dashboard') renderAdminDashboard();
+        if (tab === 'products') renderAdminProducts();
+        if (tab === 'orders') renderAdminOrders();
+        if (tab === 'add') {
+          const cats = [...new Set(getAllProducts().map(p => p.category))];
+          document.getElementById('admCategoryList').innerHTML = cats.map(c => `<option value="${escAttr(c)}"></option>`).join('');
+        }
+      },
+
+      syncUsdFromInr(inrVal) {
+        const editId = document.getElementById('admEditId').value;
+        if (editId) return;
+        const num = Number(inrVal);
+        if (num > 0) document.getElementById('admPriceUsd').value = (num / 83).toFixed(2);
+      },
+
+      async previewAdminImage(input) {
+        const file = input.files?.[0];
+        if (!file) return;
+        const info = document.getElementById('admCompressInfo');
+        info.textContent = 'Compressing image…';
+        try {
+          const res = await compressImageFile(file, 640, 0.72);
+          adminDraftImage = res.dataUrl;
+          adminImageTouched = true;
+          document.getElementById('admPhotoUrl').value = '';
+          const origKb = Math.round(res.origBytes / 1024);
+          const compKb = Math.round(res.compBytes / 1024);
+          info.textContent = `✓ Compressed: ${origKb} KB → ${compKb} KB (${res.width}×${res.height})`;
+          info.className = 'pin-status ok';
+          updateAdminPreviewEl();
+        } catch (err) {
+          info.textContent = 'Failed to load image.';
+          info.className = 'pin-status err';
+        }
+      },
+
+      previewAdminUrl(url) {
+        const clean = url.trim();
+        if (clean) {
+          adminDraftImage = clean;
+          adminImageTouched = true;
+          document.getElementById('admPhotoFile').value = '';
+          document.getElementById('admCompressInfo').textContent = 'Using external image URL.';
+          document.getElementById('admCompressInfo').className = 'pin-status ok';
+          updateAdminPreviewEl();
+        }
+      },
+
+      clearAdminImage() {
+        adminDraftImage = '';
+        adminImageTouched = true;
+        document.getElementById('admPhotoFile').value = '';
+        document.getElementById('admPhotoUrl').value = '';
+        document.getElementById('admCompressInfo').textContent = 'Image cleared (will use default artwork).';
+        document.getElementById('admCompressInfo').className = 'pin-status';
+        updateAdminPreviewEl();
+      },
+
+      resetAdminForm() {
+        document.getElementById('admProductForm').reset();
+        document.getElementById('admEditId').value = '';
+        document.getElementById('admYear').value = '2026';
+        document.getElementById('admArtist').value = 'Lanterns Studio';
+        document.getElementById('admFormHeading').textContent = 'Add New Product';
+        document.getElementById('admSaveBtn').textContent = 'SAVE PRODUCT & SYNC 3D HALL';
+        document.getElementById('admCancelEditBtn').style.display = 'none';
+        document.getElementById('admRevertBuiltInBtn').style.display = 'none';
+        document.getElementById('admCompressInfo').textContent = 'Max 640px JPEG compression applied automatically.';
+        document.getElementById('admCompressInfo').className = 'pin-status';
+        adminDraftImage = null;
+        adminImageTouched = false;
+        updateAdminPreviewEl();
+      },
+
+      editAdminProduct(id) {
+        const p = getProductById(id);
+        if (!p) return;
+        this.openAdminTab('add');
+        document.getElementById('admEditId').value = String(p.id);
+        document.getElementById('admTitle').value = p.title;
+        document.getElementById('admArtist').value = p.artist;
+        document.getElementById('admCategory').value = p.category;
+        document.getElementById('admKind').value = p.kind || 'print';
+        document.getElementById('admPriceInr').value = p.priceInr;
+        document.getElementById('admPriceUsd').value = p.priceUsd;
+        document.getElementById('admYear').value = p.year || 2026;
+        document.getElementById('admTag').value = p.tag || '';
+        document.getElementById('admDesc').value = p.desc || '';
+
+        const existingImg = state.customPhotos[p.id] || p.customUrl || '';
+        document.getElementById('admPhotoUrl').value = existingImg.startsWith('http') ? existingImg : '';
+        adminDraftImage = existingImg || null;
+        adminImageTouched = false;
+        updateAdminPreviewEl();
+
+        document.getElementById('admFormHeading').textContent = `Edit: ${p.title}`;
+        document.getElementById('admSaveBtn').textContent = 'UPDATE PRODUCT & SYNC 3D HALL';
+        document.getElementById('admCancelEditBtn').style.display = 'inline-flex';
+        document.getElementById('admRevertBuiltInBtn').style.display = p.isBuiltIn ? 'inline-flex' : 'none';
+      },
+
+      saveAdminProduct(e) {
+        e.preventDefault();
+        const editIdRaw = document.getElementById('admEditId').value;
+        const fields = {
+          title: document.getElementById('admTitle').value.trim(),
+          artist: document.getElementById('admArtist').value.trim(),
+          category: document.getElementById('admCategory').value.trim(),
+          kind: document.getElementById('admKind').value,
+          priceInr: Number(document.getElementById('admPriceInr').value) || 499,
+          priceUsd: Number(document.getElementById('admPriceUsd').value) || 6,
+          year: Number(document.getElementById('admYear').value) || 2026,
+          tag: document.getElementById('admTag').value.trim().toUpperCase(),
+          desc: document.getElementById('admDesc').value.trim()
+        };
+
+        const urlInput = document.getElementById('admPhotoUrl').value.trim();
+
+        if (editIdRaw !== '') {
+          const id = Number(editIdRaw);
+          const customIdx = state.customProducts.findIndex(p => Number(p.id) === id);
+          if (customIdx >= 0) {
+            state.customProducts[customIdx] = { ...state.customProducts[customIdx], ...fields };
+          } else {
+            state.productOverrides[id] = { ...(state.productOverrides[id] || {}), ...fields };
+          }
+          if (adminImageTouched) {
+            if (adminDraftImage) state.customPhotos[id] = adminDraftImage;
+            else delete state.customPhotos[id];
+          } else if (urlInput) {
+            state.customPhotos[id] = urlInput;
+          }
+          if (!saveState()) return;
+          showToast(`Updated "${fields.title}" live!`);
+        } else {
+          const newId = Date.now();
+          const newProd = {
+            id: newId,
+            ...fields,
+            palette: ['#241e2e', '#4c3448', '#f3b562']
+          };
+          state.customProducts.push(newProd);
+          const finalImg = adminDraftImage || urlInput;
+          if (finalImg) state.customPhotos[newId] = finalImg;
+          if (!saveState()) {
+            state.customProducts.pop();
+            delete state.customPhotos[newId];
+            return;
+          }
+          showToast(`Added "${fields.title}" to 3D Hall & Store!`);
+        }
+
+        this.resetAdminForm();
+        syncAllViewsAfterCatalogChange();
+        this.openAdminTab('products');
+      },
+
+      revertBuiltInEdit() {
+        const id = Number(document.getElementById('admEditId').value);
+        if (!Number.isFinite(id)) return;
+        delete state.productOverrides[id];
+        delete state.customPhotos[id];
+        saveState();
+        this.resetAdminForm();
+        syncAllViewsAfterCatalogChange();
+        this.openAdminTab('products');
+        showToast('Reverted product to original defaults.');
+      },
+
+      deleteAdminProduct(id) {
+        const p = getProductById(id);
+        if (!p) return;
+        if (p.isCustom) {
+          if (!confirm(`Delete "${p.title}" permanently?`)) return;
+          state.customProducts = state.customProducts.filter(x => Number(x.id) !== Number(id));
+          delete state.customPhotos[id];
+          state.wishlist = state.wishlist.filter(x => Number(x) !== Number(id));
+          showToast(`Deleted "${p.title}"`);
+        } else {
+          if (!confirm(`Hide built-in "${p.title}" from store & 3D hall? (Can restore later)`)) return;
+          if (!state.hiddenBuiltIns.includes(id)) state.hiddenBuiltIns.push(id);
+          showToast(`Hidden "${p.title}"`);
+        }
+        saveState();
+        syncAllViewsAfterCatalogChange();
+      },
+
+      restoreHiddenBuiltIns() {
+        state.hiddenBuiltIns = [];
+        saveState();
+        syncAllViewsAfterCatalogChange();
+        showToast('All built-in items restored!');
+      },
+
+      updateOrderStatus(orderId, newStatus) {
+        const o = state.orders.find(x => x.id === orderId);
+        if (!o) return;
+        o.status = newStatus;
+        o.stepIndex = statusToStepIndex(newStatus);
+        saveState();
+        renderAdminDashboard();
+        if (activeView === 'orders') renderOrders();
+        showToast(`Order #${orderId} → ${newStatus}`);
+      },
+
+      deleteAdminOrder(orderId) {
+        if (!confirm(`Delete Order #${orderId}?`)) return;
+        state.orders = state.orders.filter(x => x.id !== orderId);
+        saveState();
+        renderAdminOrders();
+        renderAdminDashboard();
+        showToast('Order deleted');
+      },
+
+      exportBackup() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `lanterns-backup-${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON downloaded!');
+      },
+
+      importBackup(input) {
+        const file = input.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = { ...structuredClone(defaultState), ...parsed };
+            if (!saveState()) return;
+            syncAllViewsAfterCatalogChange();
+            renderAdminOrders();
+            showToast('Backup restored successfully!');
+          } catch {
+            showToast('Invalid JSON backup file.');
+          }
+          input.value = '';
+        };
+        reader.readAsText(file);
+      },
+
+      clearAllCustomPhotos() {
+        if (!confirm('Remove all uploaded local photos to free localStorage space?')) return;
+        state.customPhotos = {};
+        saveState();
+        syncAllViewsAfterCatalogChange();
+        showToast('Cleared all custom local photos.');
+      },
+
+      factoryResetStore() {
+        if (!confirm('Reset ENTIRE store (custom products, photos, orders, addresses) back to default?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        state = structuredClone(defaultState);
+        saveState();
+        syncAllViewsAfterCatalogChange();
+        renderAdminOrders();
+        showToast('Store reset to default.');
+      },
+
+      /* --- CUSTOMER ACTIONS --- */
       openView(name) {
         this.toggleDrawer(false);
         showView(name);
@@ -3134,11 +3965,8 @@
         else state.bag.push({ id: currentProduct.id, variant, qty: currentQty });
         saveState();
         renderBag(true);
-        if (goCheckout) {
-          this.startCheckout();
-        } else {
-          this.toggleDrawer(true);
-        }
+        if (goCheckout) this.startCheckout();
+        else this.toggleDrawer(true);
       },
 
       updateBagQty(idx, delta) {
@@ -3175,6 +4003,7 @@
         if (activeView === 'product') document.getElementById('pPrice').textContent = fmtPrice(currentProduct);
         if (activeView === 'address') renderAddressViews();
         if (activeView === 'payment') renderPaymentView();
+        if (activeView === 'admin') renderAdminDashboard();
         showToast('Currency switched to ' + state.currency);
       },
 
@@ -3268,15 +4097,17 @@
           id: 'LNT-' + Math.floor(100000 + Math.random() * 900000),
           date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
           status: 'Confirmed',
-          stepIndex: 1,
+          stepIndex: 0,
           payMethod: activePayMethod,
           address: addr,
+          totalInrRaw: m.totInr,
+          totalUsdRaw: m.totUsd,
           totalFormatted: fmtPrice(m.totInr, m.totUsd),
           subtotalFormatted: fmtPrice(m.subInr, m.subUsd),
           discountFormatted: m.discInr ? fmtPrice(m.discInr, m.discUsd) : '0',
           shippingFormatted: m.shipInr === 0 ? 'FREE' : fmtPrice(m.shipInr, m.shipUsd),
           items: state.bag.map(it => {
-            const p = PRODUCTS.find(x => x.id === it.id);
+            const p = getProductById(it.id);
             return { id: p.id, title: p.title, artist: p.artist, variant: it.variant, qty: it.qty, price: fmtPrice(p.priceInr * it.qty, p.priceUsd * it.qty) };
           })
         };
@@ -3294,6 +4125,7 @@
         const o = state.orders.find(x => x.id === id);
         if (o) {
           o.status = 'Cancelled';
+          o.stepIndex = -1;
           saveState();
           renderOrders();
           showToast('Order cancelled');
@@ -3307,15 +4139,15 @@
           <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink-35);padding-bottom:12px;margin-bottom:16px;">
             <div>
               <h2 style="font-family:var(--f-cond);font-size:28px;">LANTERNS — TAX INVOICE</h2>
-              <div style="font-family:var(--f-mono);font-size:12px;color:var(--ink-60);">Order #${o.id} · ${o.date}</div>
+              <div style="font-family:var(--f-mono);font-size:12px;color:var(--ink-60);">Order #${escHtml(o.id)} · ${escHtml(o.date)}</div>
             </div>
             <button class="no-print" style="font-size:24px;" onclick="app.closeInvoice()">×</button>
           </div>
           <div style="font-size:14px;margin-bottom:16px;line-height:1.5;">
             <strong>Billed &amp; Shipped To:</strong><br/>
-            ${o.address.name} (${o.address.phone})<br/>
-            ${o.address.line}, ${o.address.area || ''}, ${o.address.city}, ${o.address.state} - ${o.address.pin}<br/>
-            <strong>Payment:</strong> ${o.payMethod} · <strong>Status:</strong> ${o.status}
+            ${escHtml(o.address.name)} (${escHtml(o.address.phone)})<br/>
+            ${escHtml(o.address.line)}, ${escHtml(o.address.area || '')}, ${escHtml(o.address.city)}, ${escHtml(o.address.state)} - ${escHtml(o.address.pin)}<br/>
+            <strong>Payment:</strong> ${escHtml(o.payMethod)} · <strong>Status:</strong> ${escHtml(o.status)}
           </div>
           <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;">
             <thead>
@@ -3328,18 +4160,18 @@
             <tbody>
               ${o.items.map(it => `
                 <tr style="border-bottom:1px solid var(--ink-15);">
-                  <td style="padding:8px 4px;">${it.title}<br/><small style="color:var(--ink-60);">${it.variant}</small></td>
+                  <td style="padding:8px 4px;">${escHtml(it.title)}<br/><small style="color:var(--ink-60);">${escHtml(it.variant)}</small></td>
                   <td style="padding:8px 4px;">${it.qty}</td>
-                  <td style="padding:8px 4px;text-align:right;font-family:var(--f-mono);">${it.price}</td>
+                  <td style="padding:8px 4px;text-align:right;font-family:var(--f-mono);">${escHtml(it.price)}</td>
                 </tr>
               `).join('')}
             </tbody>
           </table>
           <div style="font-family:var(--f-mono);font-size:13px;display:flex;flex-direction:column;gap:6px;">
-            <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><span>${o.subtotalFormatted}</span></div>
-            <div style="display:flex;justify-content:space-between;"><span>Discount</span><span>${o.discountFormatted}</span></div>
-            <div style="display:flex;justify-content:space-between;"><span>Shipping</span><span>${o.shippingFormatted}</span></div>
-            <div style="display:flex;justify-content:space-between;font-size:16px;border-top:1px solid var(--ink-35);padding-top:8px;"><strong>Grand Total</strong><strong>${o.totalFormatted}</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><span>${escHtml(o.subtotalFormatted)}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Discount</span><span>${escHtml(o.discountFormatted)}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Shipping</span><span>${escHtml(o.shippingFormatted)}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:16px;border-top:1px solid var(--ink-35);padding-top:8px;"><strong>Grand Total</strong><strong>${escHtml(o.totalFormatted)}</strong></div>
           </div>
           <div class="no-print" style="margin-top:20px;display:flex;gap:10px;">
             <button class="btn-primary" onclick="window.print()">PRINT / SAVE PDF</button>
@@ -3373,30 +4205,28 @@
         showToast('Profile saved!');
       },
 
-      uploadProductPhoto(prodId, input) {
+      async uploadProductPhoto(prodId, input) {
         const file = input.files?.[0];
         if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.customPhotos[prodId] = reader.result;
-          saveState();
-          const p = PRODUCTS.find(x => x.id === prodId);
+        try {
+          const res = await compressImageFile(file, 640, 0.72);
+          state.customPhotos[prodId] = res.dataUrl;
+          if (!saveState()) return;
+          const p = getProductById(prodId);
           updateProduct3DTexture(p);
           refreshAllDomCrops();
-          showToast(`${p.title} updated on 3D walls & store!`);
-        };
-        reader.readAsDataURL(file);
+          showToast(`${p.title} updated (${Math.round(res.compBytes/1024)} KB)!`);
+        } catch {
+          showToast('Image upload failed.');
+        }
       },
 
       setProductPhotoUrl(prodId) {
         const val = document.getElementById('urlIn_' + prodId).value.trim();
-        if (!val) {
-          delete state.customPhotos[prodId];
-        } else {
-          state.customPhotos[prodId] = val;
-        }
+        if (!val) delete state.customPhotos[prodId];
+        else state.customPhotos[prodId] = val;
         saveState();
-        const p = PRODUCTS.find(x => x.id === prodId);
+        const p = getProductById(prodId);
         updateProduct3DTexture(p);
         refreshAllDomCrops();
         showToast(`${p.title} image URL applied!`);
@@ -3414,18 +4244,18 @@
 
       renderSearch(q) {
         const term = q.trim().toLowerCase();
-        const hits = PRODUCTS.filter(p =>
+        const hits = getAllProducts().filter(p =>
           !term ||
           p.title.toLowerCase().includes(term) ||
           p.artist.toLowerCase().includes(term) ||
           p.category.toLowerCase().includes(term)
-        ).slice(0, 8);
+        ).slice(0, 10);
         document.getElementById('searchResults').innerHTML = hits.map(p => `
           <div class="search-item" onclick="app.closeSearch();app.openProduct(${p.id})">
             <div style="width:44px;height:58px;background-repeat:no-repeat;border:2px solid var(--mat);flex-shrink:0;" data-prod-id="${p.id}"></div>
             <div style="flex:1;">
-              <div style="font-size:15px;">${p.title}</div>
-              <div style="font-size:12px;color:var(--ink-60);">${p.artist} · ${p.category}</div>
+              <div style="font-size:15px;">${escHtml(p.title)}</div>
+              <div style="font-size:12px;color:var(--ink-60);">${escHtml(p.artist)} · ${escHtml(p.category)}</div>
             </div>
             <div style="font-family:var(--f-mono);font-size:12px;color:var(--chip-on);">${fmtPrice(p)}</div>
           </div>
